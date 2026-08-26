@@ -17,7 +17,10 @@ export default async function handler(request: Request) {
     });
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+  const runtime = globalThis as typeof globalThis & {
+    process?: { env?: Record<string, string | undefined> };
+  };
+  const accessKey = runtime.process?.env?.WEB3FORMS_ACCESS_KEY;
   if (!accessKey) {
     return Response.json({ success: false, message: "Booking service is not configured" }, { status: 500 });
   }
