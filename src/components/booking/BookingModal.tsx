@@ -9,7 +9,6 @@ import { SITE, WHATSAPP_URL } from "@/data/site";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const BOOKING_ENDPOINT = "/api/booking";
-const BOOKING_TIMEOUT_MS = 10_000;
 
 function getTodayInputValue() {
   const today = new Date();
@@ -102,13 +101,10 @@ export function BookingModal() {
     ].join("\n");
 
     setStatus("submitting");
-    const timeoutController = new AbortController();
-    const timeoutId = window.setTimeout(() => timeoutController.abort(), BOOKING_TIMEOUT_MS);
     try {
       const res = await fetch(BOOKING_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: timeoutController.signal,
         body: JSON.stringify({
           subject: `New Appointment Request — ${data.get("treatment") || "General"} — Viveetha Clinic`,
           from_name: name,
@@ -126,8 +122,6 @@ export function BookingModal() {
     } catch (error) {
       setStatus("error");
       setErrorMessage(error instanceof Error && error.message ? error.message : "We could not send your request. Please call or WhatsApp us instead.");
-    } finally {
-      window.clearTimeout(timeoutId);
     }
   }
 
