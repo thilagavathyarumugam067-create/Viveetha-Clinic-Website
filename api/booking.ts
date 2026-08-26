@@ -57,9 +57,9 @@ export default async function handler(request: VercelRequest, response: VercelRe
       }),
     });
     const responseText = await upstreamResponse.text();
-    let result: { success?: boolean; message?: string };
+    let result: { id?: string; message?: string };
     try {
-      result = JSON.parse(responseText) as { success?: boolean; message?: string };
+      result = JSON.parse(responseText) as { id?: string; message?: string };
     } catch {
       const contentType = upstreamResponse.headers.get("content-type") || "unknown";
       console.error("Resend returned a non-JSON response", {
@@ -72,7 +72,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
         message: `Email service returned an invalid response (${upstreamResponse.status})`,
       });
     }
-    if (!upstreamResponse.ok || !result.success) {
+    if (!upstreamResponse.ok || !result.id) {
       console.error("Resend booking failure", {
         status: upstreamResponse.status,
         message: result.message || "Provider rejected the request",
@@ -82,6 +82,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
         message: result.message || "Email provider rejected the request",
       });
     }
+    console.info("Resend booking sent", { id: result.id });
     return response.status(200).json({ success: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
