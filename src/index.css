@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: 210 42% 5%;          /* deep dark navy #060C14 */
+  --foreground: 0 0% 98%;            /* white */
+  --surface-dark: 210 38% 8%;        /* slightly lighter dark #0A1520 */
+  --surface-light: 213 25% 96%;      /* cool off-white #EEF2F7 */
+  --primary: 180 91% 39%;            /* teal #0BB8B8 */
+  --primary-light: 180 70% 95%;      /* pale teal tint #EBF9F9 */
+  --primary-foreground: 0 0% 100%;
+  --muted-foreground: 213 15% 55%;   /* cool grey #7A8BA0 */
+  --border: 213 20% 90%;             /* light border #DDE4EE */
+  --success: 142 71% 38%;            /* green checkmarks */
+  --warning: 38 92% 50%;             /* star rating gold */
+}
+
+/*
+ * These resets live in Tailwind's own `base` layer (not unlayered) so that
+ * utility classes — which Tailwind generates inside `@layer utilities` —
+ * still win the cascade. Cascade Layers rank by layer order first and
+ * specificity second, so an unlayered `a { color: inherit }` would beat
+ * every `text-*` utility on an <a> regardless of specificity.
+ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: hsl(var(--surface-light));
+    color: hsl(var(--surface-dark));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
