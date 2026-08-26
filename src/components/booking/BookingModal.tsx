@@ -8,8 +8,7 @@ import { SITE, WHATSAPP_URL } from "@/data/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const DESTINATION_EMAIL = "abbie.arumugam098@gmail.com";
+const BOOKING_ENDPOINT = "/api/booking";
 
 function getTodayInputValue() {
   const today = new Date();
@@ -100,30 +99,12 @@ export function BookingModal() {
       "Please contact the patient to confirm the appointment.",
     ].join("\n");
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      const whatsappMessage = [
-        "Hi, I'd like to book a dental appointment at Viveetha Clinic.",
-        `Name: ${name}`,
-        `Phone: ${phone}`,
-        `Treatment: ${treatment}`,
-        `Preferred date: ${preferredDate || "Not specified"}`,
-        `Message: ${notes}`,
-      ].join("\n");
-      window.open(`${WHATSAPP_URL.split("?")[0]}?text=${encodeURIComponent(whatsappMessage)}`, "_blank", "noopener,noreferrer");
-      setStatus("success");
-      setErrorMessage("");
-      return;
-    }
-
     setStatus("submitting");
     try {
-      const res = await fetch(WEB3FORMS_ENDPOINT, {
+      const res = await fetch(BOOKING_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: accessKey,
-          to_email: DESTINATION_EMAIL,
           subject: `New Appointment Request — ${data.get("treatment") || "General"} — Viveetha Clinic`,
           from_name: name,
           replyto: email || undefined,
