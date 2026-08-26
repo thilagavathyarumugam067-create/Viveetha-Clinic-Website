@@ -16,7 +16,7 @@ type VercelResponse = {
   json: (body: unknown) => VercelResponse;
 };
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const DESTINATION_EMAIL = "abbie.arumugam098@gmail.com";
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
@@ -28,9 +28,10 @@ export default async function handler(request: VercelRequest, response: VercelRe
   const runtime = globalThis as typeof globalThis & {
     process?: { env?: Record<string, string | undefined> };
   };
-  const accessKey = runtime.process?.env?.WEB3FORMS_ACCESS_KEY;
-  if (!accessKey) {
-    console.error("Booking configuration error: WEB3FORMS_ACCESS_KEY is missing");
+  const apiKey = runtime.process?.env?.RESEND_API_KEY;
+  const fromEmail = runtime.process?.env?.RESEND_FROM_EMAIL;
+  if (!apiKey || !fromEmail) {
+    console.error("Booking configuration error: RESEND_API_KEY or RESEND_FROM_EMAIL is missing");
     return response.status(500).json({ success: false, message: "Booking service is not configured" });
   }
 
@@ -40,16 +41,19 @@ export default async function handler(request: VercelRequest, response: VercelRe
   }
 
   try {
-    const upstreamResponse = await fetch(WEB3FORMS_ENDPOINT, {
+    const upstreamResponse = await fetch(RESEND_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify({
-        access_key: accessKey,
-        to_email: DESTINATION_EMAIL,
+        from: fromEmail,
+        to: [DESTINATION_EMAIL],
         subject: booking.subject,
-        from_name: booking.from_name,
-        replyto: booking.replyto,
-        message: booking.message,
+        reply_to: booking.replyto,
+        text: booking.message,
       }),
     });
     const responseText = await upstreamResponse.text();
@@ -58,7 +62,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
       result = JSON.parse(responseText) as { success?: boolean; message?: string };
     } catch {
       const contentType = upstreamResponse.headers.get("content-type") || "unknown";
-      console.error("Web3Forms returned a non-JSON response", {
+      console.error("Resend returned a non-JSON response", {
         status: upstreamResponse.status,
         contentType,
         preview: responseText.slice(0, 160),
@@ -69,7 +73,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
       });
     }
     if (!upstreamResponse.ok || !result.success) {
-      console.error("Web3Forms booking failure", {
+      console.error("Resend booking failure", {
         status: upstreamResponse.status,
         message: result.message || "Provider rejected the request",
       });
@@ -81,7 +85,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return response.status(200).json({ success: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
-    console.error("Web3Forms booking request error", {
+    console.error("Resend booking request error", {
       message,
     });
     return response.status(502).json({
