@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useBookingModal } from "@/context/BookingModalContext";
 import { treatments } from "@/data/treatments";
 import { SITE, WHATSAPP_URL } from "@/data/site";
+import { trackLead } from "@/components/layout/MetaPixel";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -114,6 +115,7 @@ export function BookingModal() {
       });
       const result = await res.json();
       if (res.ok && result.success) {
+        trackLead();
         setStatus("success");
         form.reset();
       } else {

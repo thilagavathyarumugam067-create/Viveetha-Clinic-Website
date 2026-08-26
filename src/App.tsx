@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { BookingModal } from "@/components/booking/BookingModal";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
+import { MetaPixel } from "@/components/layout/MetaPixel";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollManager } from "@/components/layout/ScrollManager";
 import { BookingModalProvider } from "@/context/BookingModalContext";
@@ -13,6 +14,7 @@ import { TreatmentDetail } from "@/pages/TreatmentDetail";
 function App() {
   return (
     <BookingModalProvider>
+      <MetaPixel />
       <ScrollManager />
       <Navbar />
       <main>
