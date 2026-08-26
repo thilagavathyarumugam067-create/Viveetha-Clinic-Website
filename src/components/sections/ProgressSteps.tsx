@@ -54,18 +54,18 @@ export function ProgressSteps() {
   return (
     <div className="border-b border-[hsl(var(--border))] bg-white">
       <div className="px-6 md:px-[60px]">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 overflow-x-auto md:grid-cols-4">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-2 md:grid-cols-4">
           {STEPS.map((step, i) => (
             <button
               key={step.label}
               onClick={() => setActive(i)}
               aria-pressed={i === active}
-              className={`border-r border-[hsl(var(--border))] px-4 py-5 text-left transition-colors last:border-r-0 md:px-6 ${
+              className={`min-w-0 border-r border-[hsl(var(--border))] px-3 py-4 text-left transition-colors last:border-r-0 md:px-6 md:py-5 ${
                 i === active ? "border-b-2 border-b-[hsl(var(--primary))]" : ""
               }`}
             >
               <span
-                className={`text-[0.7rem] tracking-[0.06em] ${
+                className={`block break-words text-[0.68rem] leading-[1.35] tracking-[0.04em] md:text-[0.7rem] md:tracking-[0.06em] ${
                   i === active
                     ? "font-semibold text-[hsl(var(--surface-dark))]"
                     : "font-normal text-[hsl(var(--muted-foreground))]"
@@ -78,7 +78,7 @@ export function ProgressSteps() {
         </div>
       </div>
 
-      <div className="overflow-hidden bg-[hsl(var(--surface-light))] px-6 md:px-[60px]">
+      <div className="overflow-hidden bg-[hsl(var(--surface-light))] px-4 sm:px-6 md:px-[60px]">
         <div className="mx-auto max-w-[1200px] py-10">
           <AnimatePresence mode="wait">
             <motion.div

@@ -49,17 +49,17 @@ export function AboutStats() {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mb-10 flex flex-col gap-8 border-y border-[hsl(var(--border))] py-8 md:flex-row md:items-center md:gap-10"
+        className="mb-10 flex flex-col gap-7 border-y border-[hsl(var(--border))] py-7 md:flex-row md:items-center md:gap-10 md:py-8"
       >
         <p className="max-w-[130px] text-[0.68rem] font-light leading-[1.6] text-[hsl(var(--muted-foreground))]">
           Thousands trust us for smiles!
         </p>
 
-        <div className="flex flex-wrap gap-10 md:gap-12">
+        <div className="grid min-w-0 grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-10 md:gap-12">
           <Stat value={98} suffix="%" label="Satisfaction Rate" />
           <Stat value={2} suffix="k+" label="Smiles Transformed" />
           <div>
-            <div className="text-[2.8rem] font-extrabold leading-[1] tracking-[-0.03em] text-[hsl(var(--surface-dark))]">
+            <div className="text-[2.2rem] font-extrabold leading-[1] tracking-[-0.03em] text-[hsl(var(--surface-dark))] sm:text-[2.8rem]">
               4.9<span className="text-[hsl(var(--warning))]">★</span>
             </div>
             <div className="mt-1 text-[0.7rem] font-normal text-[hsl(var(--muted-foreground))]">Customer Rating</div>
