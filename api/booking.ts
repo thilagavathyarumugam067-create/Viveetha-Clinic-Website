@@ -57,8 +57,16 @@ export default async function handler(request: VercelRequest, response: VercelRe
     try {
       result = JSON.parse(responseText) as { success?: boolean; message?: string };
     } catch {
-      console.error("Web3Forms returned a non-JSON response", { status: upstreamResponse.status });
-      return response.status(502).json({ success: false, message: "Email service returned an invalid response" });
+      const contentType = upstreamResponse.headers.get("content-type") || "unknown";
+      console.error("Web3Forms returned a non-JSON response", {
+        status: upstreamResponse.status,
+        contentType,
+        preview: responseText.slice(0, 160),
+      });
+      return response.status(502).json({
+        success: false,
+        message: `Email service returned an invalid response (${upstreamResponse.status})`,
+      });
     }
     if (!upstreamResponse.ok || !result.success) {
       console.error("Web3Forms booking failure", {
