@@ -24,8 +24,8 @@ export function PhotoCTA() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-8 px-6 md:px-[60px]">
-        <div>
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center gap-8 px-6 text-center md:flex-row md:justify-between md:px-[60px] md:text-left">
+        <div className="max-w-xl">
           <h2 className="text-[clamp(1.8rem,3.5vw,3rem)] font-extrabold tracking-[-0.025em] text-white">
             Ready for your best smile?
           </h2>
@@ -33,7 +33,7 @@ export function PhotoCTA() {
             Same-day appointments available. No waiting lists.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <Button variant="primary" size="lg" onClick={() => openBooking()}>
             Book Appointment
           </Button>

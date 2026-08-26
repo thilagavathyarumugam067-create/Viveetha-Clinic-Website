@@ -90,7 +90,7 @@ export function ClinicJourney() {
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              className="bg-[hsl(var(--surface-dark))] p-7"
+              className="bg-[hsl(var(--surface-dark))] p-7 text-center"
             >
               <Icon className="mb-7 h-5 w-5 text-[hsl(var(--primary))]" />
               <p className="text-[2.4rem] font-extrabold leading-none tracking-[-0.03em] text-white">{milestone.value}</p>
@@ -105,7 +105,7 @@ export function ClinicJourney() {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="mb-7 flex flex-wrap items-end justify-between gap-4"
+        className="mb-7 flex flex-col items-center gap-4 text-center"
       >
         <div>
           <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--primary))]">
@@ -113,7 +113,7 @@ export function ClinicJourney() {
           </p>
           <h3 className="mt-2 text-xl font-bold text-white">Making oral health education accessible.</h3>
         </div>
-        <p className="max-w-sm text-right text-[0.75rem] font-light leading-relaxed text-white/45">
+        <p className="max-w-sm text-[0.75rem] font-light leading-relaxed text-white/45">
           Mock content for now. Replace these images and milestones with the clinic&apos;s verified camp records before launch.
         </p>
       </motion.div>

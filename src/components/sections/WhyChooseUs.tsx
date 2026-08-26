@@ -38,7 +38,7 @@ export function WhyChooseUs() {
               </div>
             ))}
           </div>
-          <Button variant="secondary" size="default" asChild>
+          <Button variant="secondary" size="default" className="mx-auto sm:mx-0" asChild>
             <a href="#about">Meet Our Team →</a>
           </Button>
         </motion.div>

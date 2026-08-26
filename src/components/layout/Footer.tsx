@@ -1,7 +1,6 @@
 import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { ToothIcon } from "@/components/ui/tooth-icon";
 import { treatments } from "@/data/treatments";
 import { SITE } from "@/data/site";
 
@@ -39,7 +38,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <span className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-white/25 bg-white/15 text-white">
-                <ToothIcon className="h-3.5 w-3.5" />
+                <img src="/viveetha-logo.svg" alt="" className="h-5 w-5 object-contain" />
               </span>
               <span className="text-[1.1rem] font-extrabold tracking-[-0.01em] text-white">{SITE.brand}</span>
             </div>
@@ -76,9 +75,7 @@ export function Footer() {
 
           <div>
             <p className="mb-5 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/30">Opening Hours</p>
-            <p className="mb-2 text-sm font-light text-white/55">Mon – Fri: 8:00am – 7:00pm</p>
-            <p className="mb-2 text-sm font-light text-white/55">Saturday: 9:00am – 5:00pm</p>
-            <p className="mb-2 text-sm font-light text-white/55">Sunday: Emergency only</p>
+            <p className="mb-2 text-sm font-light text-white/55">Monday – Sunday: 9:00am – 9:30pm</p>
             <p className="mt-2 text-sm font-medium text-white/70">24/7 Emergency: {SITE.phone}</p>
             <div className="mt-5 flex gap-5 text-white/30">
               <a href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-white"><FacebookIcon className="h-4 w-4" /></a>

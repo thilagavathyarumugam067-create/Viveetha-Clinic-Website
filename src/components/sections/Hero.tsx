@@ -67,7 +67,7 @@ export function Hero({
           <span className="text-[0.62rem] font-semibold tracking-[0.12em] text-[hsl(var(--primary))]">{badgeText}</span>
         </motion.div>
 
-        <h1 className="mb-6 max-w-[580px] text-[clamp(2.8rem,5.5vw,5.5rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-white">
+        <h1 className="mb-6 max-w-[580px] text-[clamp(2.35rem,9vw,5.5rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-white sm:text-[clamp(2.8rem,5.5vw,5.5rem)]">
           {HEADLINE_LINES.map((line, li) => (
             <span key={li} className="block">
               {line.words.map((word) => {
