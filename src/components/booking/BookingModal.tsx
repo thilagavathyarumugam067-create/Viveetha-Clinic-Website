@@ -213,7 +213,7 @@ export function BookingModal() {
                         type="tel"
                         required
                         className="w-full rounded-lg border border-[hsl(var(--border))] px-3.5 py-2.5 text-[0.88rem] outline-none transition-colors focus:border-[hsl(var(--primary))]"
-                        pattern="(?:\\+91[\\s-]?)?[6-9][0-9]{9}"
+                        pattern="(?:\+91[\s-]?)?[6-9][0-9]{9}"
                         title="Enter a valid Indian mobile number, for example 8508502803"
                         placeholder="8508502803"
                       />

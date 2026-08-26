@@ -57,7 +57,14 @@ export default async function handler(request: VercelRequest, response: VercelRe
           message: booking.message,
         }),
       });
-      const result = await response.json() as { success?: boolean; message?: string };
+      const responseText = await response.text();
+      let result: { success?: boolean; message?: string };
+      try {
+        result = JSON.parse(responseText) as { success?: boolean; message?: string };
+      } catch {
+        console.error("Web3Forms returned a non-JSON response", { status: response.status });
+        return response.status(502).json({ success: false, message: "Email service returned an invalid response" });
+      }
       if (!response.ok || !result.success) {
         console.error("Web3Forms booking failure", {
           status: response.status,
@@ -73,9 +80,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
       clearTimeout(timeoutId);
     }
   } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
     console.error("Web3Forms booking request error", {
-      message: error instanceof Error ? error.message : "Unknown error",
+      message,
     });
-    return response.status(502).json({ success: false, message: "Unable to contact the email service" });
+    return response.status(502).json({
+      success: false,
+      message: message === "This operation was aborted" ? "Email service timed out" : "Unable to contact the email service",
+    });
   }
 }
