@@ -5,16 +5,25 @@ type BookingRequest = {
   message?: string;
 };
 
+type VercelRequest = {
+  method?: string;
+  body?: BookingRequest;
+};
+
+type VercelResponse = {
+  status: (statusCode: number) => VercelResponse;
+  setHeader: (name: string, value: string) => VercelResponse;
+  json: (body: unknown) => VercelResponse;
+};
+
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const DESTINATION_EMAIL = "abbie.arumugam098@gmail.com";
 const UPSTREAM_TIMEOUT_MS = 8_000;
 
-export default async function handler(request: Request) {
+export default async function handler(request: VercelRequest, response: VercelResponse) {
   if (request.method !== "POST") {
-    return Response.json({ success: false, message: "Method not allowed" }, {
-      status: 405,
-      headers: { Allow: "POST" },
-    });
+    response.setHeader("Allow", "POST");
+    return response.status(405).json({ success: false, message: "Method not allowed" });
   }
 
   const runtime = globalThis as typeof globalThis & {
@@ -23,14 +32,12 @@ export default async function handler(request: Request) {
   const accessKey = runtime.process?.env?.WEB3FORMS_ACCESS_KEY;
   if (!accessKey) {
     console.error("Booking configuration error: WEB3FORMS_ACCESS_KEY is missing");
-    return Response.json({ success: false, message: "Booking service is not configured" }, { status: 500 });
+    return response.status(500).json({ success: false, message: "Booking service is not configured" });
   }
 
-  let booking: BookingRequest;
-  try {
-    booking = await request.json() as BookingRequest;
-  } catch {
-    return Response.json({ success: false, message: "Invalid request" }, { status: 400 });
+  const booking = request.body;
+  if (!booking || typeof booking !== "object") {
+    return response.status(400).json({ success: false, message: "Invalid request" });
   }
 
   try {
@@ -56,12 +63,12 @@ export default async function handler(request: Request) {
           status: response.status,
           message: result.message || "Provider rejected the request",
         });
-        return Response.json(
-          { success: false, message: result.message || "Email provider rejected the request" },
-          { status: 502 },
-        );
+        return response.status(502).json({
+          success: false,
+          message: result.message || "Email provider rejected the request",
+        });
       }
-      return Response.json({ success: true }, { status: 200 });
+      return response.status(200).json({ success: true });
     } finally {
       clearTimeout(timeoutId);
     }
@@ -69,6 +76,6 @@ export default async function handler(request: Request) {
     console.error("Web3Forms booking request error", {
       message: error instanceof Error ? error.message : "Unknown error",
     });
-    return Response.json({ success: false, message: "Unable to contact the email service" }, { status: 502 });
+    return response.status(502).json({ success: false, message: "Unable to contact the email service" });
   }
 }
