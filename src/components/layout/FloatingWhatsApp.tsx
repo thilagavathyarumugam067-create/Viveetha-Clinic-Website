@@ -31,7 +31,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 /** Persistent, sitewide chat entry point — fixed bottom-right on every page. */
 export function FloatingWhatsApp() {
   return (
-    <div className="fixed bottom-5 right-5 z-20 flex flex-col items-center gap-3">
+    <div className="fixed bottom-3 left-1/2 z-20 flex -translate-x-1/2 flex-row items-center gap-2 md:bottom-5 md:left-auto md:right-5 md:translate-x-0 md:flex-col md:gap-3">
       <motion.a
         href="https://www.facebook.com/search/pages/?q=Dr.%20Viveetha%20Multispeciality%20Dental%20Clinic"
         target="_blank"
@@ -42,7 +42,7 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.4 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] md:h-12 md:w-12"
       >
         <FacebookIcon className="h-5 w-5" />
       </motion.a>
@@ -56,7 +56,7 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.5 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E4405F] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E4405F] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] md:h-12 md:w-12"
       >
         <InstagramIcon className="h-5 w-5" />
       </motion.a>
@@ -70,7 +70,7 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.6 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] md:h-12 md:w-12"
       >
         <WhatsAppIcon className="h-6 w-6" />
       </motion.a>

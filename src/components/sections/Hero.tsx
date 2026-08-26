@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { StockImage } from "@/components/ui/stock-image";
@@ -95,7 +95,7 @@ export function Hero({
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mb-10 max-w-[380px] text-[0.92rem] font-light leading-[1.75] text-white/55"
         >
-         One Place for Every Smile - Your Complete Dental Care Destination
+          One Place for Every Smile - Your Complete Dental Care Destination
         </motion.p>
 
         <motion.div
@@ -109,9 +109,9 @@ export function Hero({
           </Button>
           <a
             href={SITE.phoneHref}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 text-[0.82rem] font-semibold text-white transition-colors hover:bg-white/20 sm:w-auto"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/35 px-8 font-normal text-white transition-colors hover:bg-white/10"
           >
-            Call {SITE.phone}
+            <Phone className="h-4 w-4" />{SITE.phone}
           </a>
         </motion.div>
 

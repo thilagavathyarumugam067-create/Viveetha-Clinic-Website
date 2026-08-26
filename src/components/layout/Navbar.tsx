@@ -17,9 +17,9 @@ export function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-30 border-b border-white/10 bg-[hsl(var(--surface-dark))]/90 lg:backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-[18px] md:px-[60px] md:py-[22px]">
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-white/25 bg-white/15 text-white">
+          {/* <span className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-white/25 bg-white/15 text-white">
             <img src="/viveetha-logo.svg" alt="Viveetha Clinic logo" className="h-5 w-5 object-contain" />
-          </span>
+          </span> */}
           <span className="text-[0.95rem] font-bold tracking-[-0.01em] text-white">{SITE.brand}</span>
         </Link>
 

@@ -37,9 +37,9 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-white/25 bg-white/15 text-white">
+              {/* <span className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-white/25 bg-white/15 text-white">
                 <img src="/viveetha-logo.svg" alt="" className="h-5 w-5 object-contain" />
-              </span>
+              </span> */}
               <span className="text-[1.1rem] font-extrabold tracking-[-0.01em] text-white">{SITE.brand}</span>
             </div>
             <p className="mt-1 text-[0.7rem] tracking-[0.1em] text-white/40">{SITE.tagline}</p>
