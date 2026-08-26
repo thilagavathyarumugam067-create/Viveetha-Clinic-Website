@@ -42,7 +42,7 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.4 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
       >
         <FacebookIcon className="h-5 w-5" />
       </motion.a>
@@ -56,7 +56,7 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.5 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E4405F] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E4405F] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
       >
         <InstagramIcon className="h-5 w-5" />
       </motion.a>
@@ -70,9 +70,9 @@ export function FloatingWhatsApp() {
         transition={{ duration: 0.4, delay: 0.6 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
       >
-        <WhatsAppIcon className="h-7 w-7" />
+        <WhatsAppIcon className="h-6 w-6" />
       </motion.a>
     </div>
   );

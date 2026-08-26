@@ -102,13 +102,16 @@ export function Hero({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.65 }}
-          className="mb-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+          className="mb-12 flex w-full max-w-[380px] flex-col items-stretch gap-3 sm:flex-row sm:items-center"
         >
-          <Button variant="primary" size="lg" onClick={() => openBooking()}>
+          <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => openBooking()}>
             Book Appointment →
           </Button>
-          <a href={SITE.phoneHref} className="text-[0.82rem] font-normal text-white/50">
-            Or Call: {SITE.phone}
+          <a
+            href={SITE.phoneHref}
+            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 text-[0.82rem] font-semibold text-white transition-colors hover:bg-white/20 sm:w-auto"
+          >
+            Call {SITE.phone}
           </a>
         </motion.div>
 

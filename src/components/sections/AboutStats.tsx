@@ -55,7 +55,7 @@ export function AboutStats() {
           Thousands trust us for smiles!
         </p>
 
-        <div className="grid min-w-0 grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-10 md:gap-12">
+        <div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:flex-wrap sm:gap-10 md:gap-12">
           <Stat value={98} suffix="%" label="Satisfaction Rate" />
           <Stat value={2} suffix="k+" label="Smiles Transformed" />
           <div>
