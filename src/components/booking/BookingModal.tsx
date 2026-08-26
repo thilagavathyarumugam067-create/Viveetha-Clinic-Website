@@ -29,6 +29,7 @@ export function BookingModal() {
       setStatus("idle");
       setErrorMessage("");
     }
+    
   }, [isOpen]);
 
   useEffect(() => {
@@ -116,15 +117,15 @@ export function BookingModal() {
         }),
       });
       const result = await res.json();
-      if (result.success) {
+      if (res.ok && result.success) {
         setStatus("success");
         form.reset();
       } else {
         throw new Error(result.message || "Submission failed");
       }
-    } catch {
+    } catch (error) {
       setStatus("error");
-      setErrorMessage("We could not send your request. Please call or WhatsApp us instead.");
+      setErrorMessage(error instanceof Error && error.message ? error.message : "We could not send your request. Please call or WhatsApp us instead.");
     } finally {
       window.clearTimeout(timeoutId);
     }
