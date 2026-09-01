@@ -56,7 +56,7 @@ export function AboutStats() {
         </p>
 
         <div className="flex min-w-0 flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-10 md:gap-12">
-          <Stat value={98} suffix="%" label="Satisfaction Rate" />
+          <Stat value={99.5} suffix="%" label="Satisfaction Rate" />
           <Stat value={2} suffix="k+" label="Smiles Transformed" />
           <div>
             <div className="text-[2.2rem] font-extrabold leading-[1] tracking-[-0.03em] text-[hsl(var(--surface-dark))] sm:text-[2.8rem]">
@@ -91,9 +91,9 @@ export function AboutStats() {
           />
         </div>
         <div>
-          <p className="text-[0.9rem] font-bold text-[hsl(var(--surface-dark))]">Dr. Viveetha Varshini</p>
+          <p className="text-[0.9rem] font-bold text-[hsl(var(--surface-dark))]">Dr. Sri Viveetha Varshini K</p>
           <p className="mt-1 text-[0.72rem] font-normal text-[hsl(var(--muted-foreground))]">
-            Owner and Lead Dental Specialist
+            Owner and Chief Dental Specialist
           </p>
         </div>
       </motion.div>

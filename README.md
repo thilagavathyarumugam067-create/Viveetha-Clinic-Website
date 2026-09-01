@@ -95,7 +95,7 @@ homepage sections are unrelated to this — see `SectionGlow`
   you'd need it → your options → the step-by-step journey → aftercare → FAQs) — not
   copied text. Replace the specifics (pricing, durations, phrasing) with Viveetha
   Clinic's actual details before this goes live.
-- **Stats** (98% satisfaction, 2k+ smiles, 4.9★, and the treatment-journey step
+- **Stats** (99.5% satisfaction, 2k+ smiles, 4.9★, and the treatment-journey step
   counts/durations) are illustrative placeholders from the spec, not real figures.
 
 ## QA performed

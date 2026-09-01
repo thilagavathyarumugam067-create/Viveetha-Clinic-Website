@@ -37,6 +37,14 @@ export function PhotoCTA() {
           <Button variant="primary" size="lg" onClick={() => openBooking()}>
             Book Appointment
           </Button>
+          <Button 
+            variant="primary" 
+            size="lg"
+            className="bg-blue-600 hover:bg-blue-700"
+            onClick={() => openBooking(undefined, "online")}
+          >
+            Online Consultation
+          </Button>
           <Button variant="ghost" size="lg" asChild>
             <a href="tel:+18005592648">
               <Phone className="h-4 w-4" />8508502803

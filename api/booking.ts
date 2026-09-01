@@ -17,7 +17,7 @@ type VercelResponse = {
 };
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const DESTINATION_EMAIL = "abbie.arumugam098@gmail.com";
+const DEFAULT_DESTINATION_EMAIL = "abbie.arumugam098@gmail.com";
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   if (request.method !== "POST") {
@@ -30,6 +30,10 @@ export default async function handler(request: VercelRequest, response: VercelRe
   };
   const apiKey = runtime.process?.env?.RESEND_API_KEY;
   const fromEmail = runtime.process?.env?.RESEND_FROM_EMAIL;
+  const destinationEmails = (runtime.process?.env?.RESEND_TO_EMAILS || DEFAULT_DESTINATION_EMAIL)
+    .split(",")
+    .map((email) => email.trim())
+    .filter(Boolean);
   if (!apiKey || !fromEmail) {
     console.error("Booking configuration error: RESEND_API_KEY or RESEND_FROM_EMAIL is missing");
     return response.status(500).json({ success: false, message: "Booking service is not configured" });
@@ -50,7 +54,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
       },
       body: JSON.stringify({
         from: fromEmail,
-        to: [DESTINATION_EMAIL],
+        to: destinationEmails,
         subject: booking.subject,
         reply_to: booking.replyto,
         text: booking.message,

@@ -102,10 +102,18 @@ export function Hero({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.65 }}
-          className="mb-12 flex w-full max-w-[380px] flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+          className="mb-12 flex w-full max-w-[500px] flex-col items-stretch gap-3 sm:flex-row sm:items-center"
         >
           <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => openBooking()}>
             Book Appointment →
+          </Button>
+          <Button 
+            variant="primary" 
+            size="lg" 
+            className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700"
+            onClick={() => openBooking(undefined, "online")}
+          >
+            Book Online Consultation
           </Button>
           <a
             href={SITE.phoneHref}

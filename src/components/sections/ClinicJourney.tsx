@@ -14,11 +14,11 @@ const MILESTONES = [
   },
   {
     value: "10+",
-    label: "Awards and recognitions",
+    label: "Certificates",
     icon: Award,
   },
   {
-    value: "25+",
+    value: "10+",
     label: "School dental camps",
     icon: School,
   },

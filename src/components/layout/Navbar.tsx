@@ -56,12 +56,20 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <a href={SITE.phoneHref} className="text-[0.72rem] font-medium text-white/60 hover:text-white">
+          {/* <a href={SITE.phoneHref} className="text-[0.72rem] font-medium text-white/60 hover:text-white">
             {SITE.phone}
-          </a>
+          </a> */}
           <Button variant="primary" size="sm" onClick={() => openBooking()}>
             Book a Call
           </Button>
+          {/* <Button 
+            variant="primary" 
+            size="sm" 
+            onClick={() => openBooking(undefined, "online")}
+            className="bg-blue-600 hover:bg-blue-700"
+          >
+            Book Online Consultation
+          </Button> */}
         </div>
 
         <button
@@ -141,6 +149,17 @@ export function Navbar() {
                 }}
               >
                 Book a Call
+              </Button>
+              <Button
+                variant="primary"
+                size="lg"
+                className="w-full bg-blue-600 hover:bg-blue-700"
+                onClick={() => {
+                  setOpen(false);
+                  openBooking(undefined, "online");
+                }}
+              >
+                Book Online Consultation
               </Button>
             </div>
           </motion.div>

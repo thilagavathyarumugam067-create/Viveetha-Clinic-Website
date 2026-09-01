@@ -19,18 +19,20 @@ function getTodayInputValue() {
 }
 
 export function BookingModal() {
-  const { isOpen, presetTreatment, closeBooking } = useBookingModal();
+  const { isOpen, presetTreatment, appointmentType, closeBooking } = useBookingModal();
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedAppointmentType, setSelectedAppointmentType] = useState<"in-person" | "online">(appointmentType);
 
   // Reset form state each time the modal opens fresh
   useEffect(() => {
     if (isOpen) {
       setStatus("idle");
       setErrorMessage("");
+      setSelectedAppointmentType(appointmentType);
     }
     
-  }, [isOpen]);
+  }, [isOpen, appointmentType]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -52,6 +54,7 @@ export function BookingModal() {
     const phone = String(data.get("phone") ?? "").trim();
     const phoneDigits = phone.replace(/\D/g, "");
     const preferredDate = String(data.get("preferredDate") ?? "");
+    const appointmentTypeValue = String(data.get("appointmentType") ?? "in-person");
 
     const indianPhoneDigits = phoneDigits.startsWith("91") && phoneDigits.length === 12
       ? phoneDigits.slice(2)
@@ -81,6 +84,8 @@ export function BookingModal() {
     const email = String(data.get("email") ?? "").trim();
     const treatment = String(data.get("treatment") ?? "") || "General inquiry";
     const notes = String(data.get("message") ?? "").trim() || "None";
+    const appointmentTypeLabel = appointmentTypeValue === "online" ? "Online Consultation" : "In-Person Appointment";
+    
     const formattedMessage = [
       "VIVEETHA MULTISPECIALITY DENTAL CLINIC",
       "========================================",
@@ -92,6 +97,7 @@ export function BookingModal() {
       `Email: ${email || "Not provided"}`,
       "",
       "APPOINTMENT DETAILS",
+      `Appointment Type: ${appointmentTypeLabel}`,
       `Treatment: ${treatment}`,
       `Preferred date: ${preferredDate || "Not specified"}`,
       "",
@@ -107,7 +113,7 @@ export function BookingModal() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          subject: `New Appointment Request — ${data.get("treatment") || "General"} — Viveetha Clinic`,
+          subject: `New ${appointmentTypeLabel} Request — ${data.get("treatment") || "General"} — Viveetha Clinic`,
           from_name: name,
           replyto: email || undefined,
           message: formattedMessage,
@@ -162,10 +168,19 @@ export function BookingModal() {
             {status === "success" ? (
               <div className="flex flex-col items-center py-6 text-center">
                 <CheckCircle2 className="h-12 w-12 text-[hsl(var(--primary))]" />
-                <h2 className="mt-4 text-[1.3rem] font-extrabold text-[hsl(var(--surface-dark))]">Request sent!</h2>
+                <h2 className="mt-4 text-[1.3rem] font-extrabold text-[hsl(var(--surface-dark))]">
+                  {selectedAppointmentType === "online" ? "Online Consultation Request Submitted!" : "Request sent!"}
+                </h2>
                 <p className="mt-2 text-[0.85rem] font-light leading-relaxed text-[hsl(var(--muted-foreground))]">
-                  Thanks — we'll reach out within one business day to confirm your appointment.
+                  {selectedAppointmentType === "online" 
+                    ? "Thank you for your request. Our reception team will contact you shortly to confirm your consultation details and payment."
+                    : "Thanks — we'll reach out within one business day to confirm your appointment."}
                 </p>
+                {selectedAppointmentType === "online" && (
+                  <p className="mt-3 rounded-lg bg-blue-50 px-4 py-3 text-[0.78rem] font-light leading-relaxed text-blue-800">
+                    <strong>Please note:</strong> Your online consultation is not confirmed yet. Our receptionist will contact you to confirm the availability, consultation time and payment.
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={closeBooking}
@@ -229,23 +244,39 @@ export function BookingModal() {
                   </div>
 
                   <div>
-                    <label htmlFor="treatment" className="mb-1.5 block text-[0.75rem] font-medium text-[hsl(var(--surface-dark))]">
-                      Treatment
-                    </label>
-                    <select
-                      id="treatment"
-                      name="treatment"
-                      defaultValue={presetTreatment ?? ""}
-                      className="w-full rounded-lg border border-[hsl(var(--border))] bg-white px-3.5 py-2.5 text-[0.88rem] outline-none transition-colors focus:border-[hsl(var(--primary))]"
-                    >
-                      <option value="">Not sure / general inquiry</option>
-                      {treatments.map((t) => (
-                        <option key={t.slug} value={t.name}>
-                          {t.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <label htmlFor="appointmentType" className="mb-1.5 block text-[0.75rem] font-medium text-[hsl(var(--surface-dark))]">
+                    Appointment Type *
+                  </label>
+                  <select
+                    id="appointmentType"
+                    name="appointmentType"
+                    value={selectedAppointmentType}
+                    onChange={(e) => setSelectedAppointmentType(e.target.value as "in-person" | "online")}
+                    className="w-full rounded-lg border border-[hsl(var(--border))] bg-white px-3.5 py-2.5 text-[0.88rem] outline-none transition-colors focus:border-[hsl(var(--primary))]"
+                  >
+                    <option value="in-person">In-Person Appointment</option>
+                    <option value="online">Online Consultation</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="treatment" className="mb-1.5 block text-[0.75rem] font-medium text-[hsl(var(--surface-dark))]">
+                    Treatment
+                  </label>
+                  <select
+                    id="treatment"
+                    name="treatment"
+                    defaultValue={presetTreatment ?? ""}
+                    className="w-full rounded-lg border border-[hsl(var(--border))] bg-white px-3.5 py-2.5 text-[0.88rem] outline-none transition-colors focus:border-[hsl(var(--primary))]"
+                  >
+                    <option value="">Not sure / general inquiry</option>
+                    {treatments.map((t) => (
+                      <option key={t.slug} value={t.name}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                   <div>
                     <label htmlFor="preferredDate" className="mb-1.5 block text-[0.75rem] font-medium text-[hsl(var(--surface-dark))]">
@@ -293,7 +324,11 @@ export function BookingModal() {
                     className="mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[hsl(var(--primary))] text-[0.85rem] font-semibold text-white transition-opacity disabled:opacity-60"
                   >
                     {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" />}
-                    {status === "submitting" ? "Sending…" : "Request Appointment"}
+                    {status === "submitting" 
+                      ? "Sending…" 
+                      : selectedAppointmentType === "online" 
+                        ? "Request Online Consultation"
+                        : "Request Appointment"}
                   </button>
 
                   <p className="text-center text-[0.68rem] font-light text-[hsl(var(--muted-foreground))]">

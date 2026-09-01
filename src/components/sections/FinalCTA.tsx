@@ -34,8 +34,9 @@ export function FinalCTA() {
             onClick={() => openBooking()}
             className="inline-flex h-12 w-full max-w-[337px] items-center justify-center gap-2 rounded-full bg-white px-6 font-semibold text-[hsl(var(--primary))] transition-colors hover:bg-white/90 sm:w-auto sm:px-10"
           >
-            Book Free Consultation
+            Book Online Consultation
           </button>
+          
           <a
             href={SITE.phoneHref}
             className="inline-flex h-12 w-full max-w-[337px] items-center justify-center gap-2 rounded-full border border-white/35 px-6 font-normal text-white transition-colors hover:bg-white/10 sm:w-auto sm:px-8"

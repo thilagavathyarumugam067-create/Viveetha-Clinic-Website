@@ -1,23 +1,9 @@
 import { motion } from "motion/react";
 
 import { Section } from "@/components/layout/Section";
-import { TOOTH_WATERMARK_PATH } from "@/lib/tooth-path";
+import { StockImage } from "@/components/ui/stock-image";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 import type { Treatment } from "@/data/treatments";
-
-function PhotoPlaceholder({ label }: { label: string }) {
-  return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 bg-white px-4 text-center">
-      <svg viewBox="0 0 100 100" className="h-10 w-10 opacity-20">
-        <path d={TOOTH_WATERMARK_PATH} fill="hsl(var(--surface-dark))" />
-      </svg>
-      <p className="text-[0.68rem] font-medium leading-snug text-[hsl(var(--muted-foreground))]">{label}</p>
-      <p className="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[hsl(var(--primary))]">
-        Add patient photo (with consent)
-      </p>
-    </div>
-  );
-}
 
 export function BeforeAfter({ treatment }: { treatment: Treatment }) {
   return (
@@ -38,13 +24,21 @@ export function BeforeAfter({ treatment }: { treatment: Treatment }) {
         <div className="overflow-hidden rounded-2xl border border-[hsl(var(--border))] shadow-[0_20px_56px_rgba(0,0,0,0.06)]">
           <div className="grid grid-cols-2">
             <div className="relative aspect-[4/5] border-r border-[hsl(var(--border))]">
-              <PhotoPlaceholder label={treatment.beforeAfter.beforeLabel} />
+              <StockImage
+                photoId={treatment.beforeAfter.beforePhotoId}
+                alt={treatment.beforeAfter.beforeImageLabel}
+                className="h-full w-full"
+              />
               <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--surface-dark))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
                 Before
               </span>
             </div>
             <div className="relative aspect-[4/5]">
-              <PhotoPlaceholder label={treatment.beforeAfter.afterLabel} />
+              <StockImage
+                photoId={treatment.beforeAfter.afterPhotoId}
+                alt={treatment.beforeAfter.afterImageLabel}
+                className="h-full w-full"
+              />
               <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--primary))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
                 After
               </span>
