@@ -22,33 +22,43 @@ export function BeforeAfter({ treatment }: { treatment: Treatment }) {
         </h2>
 
         <div className="overflow-hidden rounded-2xl border border-[hsl(var(--border))] shadow-[0_20px_56px_rgba(0,0,0,0.06)]">
-          <div className="grid grid-cols-2">
-            <div className="relative aspect-[4/5] border-r border-[hsl(var(--border))]">
-              <StockImage
-                photoId={treatment.beforeAfter.beforePhotoId}
-                alt={treatment.beforeAfter.beforeImageLabel}
-                className="h-full w-full"
-              />
-              <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--surface-dark))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
-                Before
-              </span>
+          {treatment.beforeAfter.localImage ? (
+            <img
+              src={treatment.beforeAfter.localImage}
+              alt={treatment.beforeAfter.localImageAlt ?? `Before and after ${treatment.name.toLowerCase()}`}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover object-center"
+            />
+          ) : (
+            <div className="grid grid-cols-2">
+              <div className="relative aspect-[4/5] border-r border-[hsl(var(--border))]">
+                <StockImage
+                  photoId={treatment.beforeAfter.beforePhotoId}
+                  alt={treatment.beforeAfter.beforeImageLabel}
+                  className="h-full w-full"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--surface-dark))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
+                  Before
+                </span>
+              </div>
+              <div className="relative aspect-[4/5]">
+                <StockImage
+                  photoId={treatment.beforeAfter.afterPhotoId}
+                  alt={treatment.beforeAfter.afterImageLabel}
+                  className="h-full w-full"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--primary))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
+                  After
+                </span>
+              </div>
             </div>
-            <div className="relative aspect-[4/5]">
-              <StockImage
-                photoId={treatment.beforeAfter.afterPhotoId}
-                alt={treatment.beforeAfter.afterImageLabel}
-                className="h-full w-full"
-              />
-              <span className="absolute bottom-3 left-3 rounded-full bg-[hsl(var(--primary))] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
-                After
-              </span>
-            </div>
-          </div>
+          )}
         </div>
 
-        <p className="mt-4 text-[0.72rem] font-light text-[hsl(var(--muted-foreground))]">
+        {/* <p className="mt-4 text-[0.72rem] font-light text-[hsl(var(--muted-foreground))]">
           Real patient results shown with written consent. Individual outcomes vary.
-        </p>
+        </p> */}
       </motion.div>
     </Section>
   );

@@ -43,11 +43,12 @@ export function Footer() {
               <span className="text-[1.1rem] font-extrabold tracking-[-0.01em] text-white">{SITE.brand}</span>
             </div>
             <p className="mt-1 text-[0.7rem] tracking-[0.1em] text-white/40">{SITE.tagline}</p>
-            <a href={SITE.phoneHref} className="mt-5 block text-sm font-semibold text-white">
-              {SITE.phone}
-            </a>
+
             <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block max-w-[220px] text-sm font-light leading-relaxed text-white/50">
               {SITE.location}
+            </a>
+            <a href={SITE.phoneHref} className="mt-5 block text-sm font-semibold text-white">
+              {SITE.phone}
             </a>
           </div>
 

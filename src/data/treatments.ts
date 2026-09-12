@@ -25,6 +25,9 @@ export interface TreatmentBeforeAfter {
   beforeImageLabel: string;
   afterPhotoId: string;
   afterImageLabel: string;
+  /** Optional local combined before/after image (already split into two labeled panels) that overrides the Unsplash photoIds above. */
+  localImage?: string;
+  localImageAlt?: string;
 }
 
 export interface TreatmentFaq {
@@ -235,6 +238,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Tartar and plaque buildup on teeth before professional cleaning",
       afterPhotoId: "1681939278218-a755fb2bf2d3",
       afterImageLabel: "Bright, polished teeth after professional cleaning and polishing",
+      localImage: "/treatments/images/TeethPolishing.png",
+      localImageAlt: "Before and after comparison of stained teeth cleaned and polished to a bright, healthy finish",
     },
     careTitle: "Making the results last",
     care: [
@@ -329,6 +334,8 @@ export const treatments: Treatment[] = [
       afterLabel: "Firm, healthy pink gums",
       beforePhotoId: "1653508310729-7d6d2e2fd6c9",
       beforeImageLabel: "Swollen and inflamed gums showing signs of gum disease before treatment",
+      localImage: "/treatments/images/GummingTreatment.png",
+      localImageAlt: "Before and after comparison of inflamed, tartar-lined gums treated to a firm, healthy pink finish",
       afterPhotoId: "1681939282781-341ac4f61996",
       afterImageLabel: "Healthy, firm pink gums after scaling and gum treatment",
     },
@@ -418,6 +425,8 @@ export const treatments: Treatment[] = [
       afterLabel: "Seamless, tooth-coloured repair",
       beforePhotoId: "1606811971618-4486d14f3f99",
       beforeImageLabel: "Visible cavity in a tooth before filling restoration",
+      localImage: "/treatments/images/fillings-restoration.png",
+      localImageAlt: "Before and after comparison of a tooth cavity restored with a seamless, tooth-coloured filling",
       afterPhotoId: "1664529842504-5743d286ec1b",
       afterImageLabel: "Tooth with natural-looking tooth-coloured filling after restoration",
     },
@@ -510,6 +519,8 @@ export const treatments: Treatment[] = [
       afterLabel: "Pain-free, fully restored tooth",
       beforePhotoId: "1522849696084-818b29dfe210",
       beforeImageLabel: "Infected tooth requiring root canal treatment shown on dental X-ray",
+      localImage: "/treatments/images/root-canal.png",
+      localImageAlt: "Before and after cross-section comparison of an infected tooth treated and sealed with root canal therapy",
       afterPhotoId: "1588776814546-1ffcf47267a5",
       afterImageLabel: "Successfully treated tooth after root canal therapy and restoration",
     },
@@ -603,6 +614,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Missing tooth or damaged tooth gap before crown and bridge restoration",
       afterPhotoId: "1662837625421-5fd8ed6131a0",
       afterImageLabel: "Complete smile restored with custom dental crown and bridge",
+      localImage: "/treatments/images/crown-bridges.png",
+      localImageAlt: "Before and after comparison of decayed teeth and a gap restored with a custom crown and bridge",
     },
     careTitle: "Keeping your restoration in top shape",
     care: [
@@ -710,6 +723,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Visible gap from missing tooth before dental implant placement",
       afterPhotoId: "1663755489920-5e09f66d011a",
       afterImageLabel: "Naturally restored tooth with dental implant and crown",
+      localImage: "/treatments/images/dental-implants.png",
+      localImageAlt: "Before and after X-ray and clinical comparison of a missing tooth gap restored with a dental implant and crown",
     },
     careTitle: "Caring for your implant",
     care: [
@@ -823,6 +838,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Crowded and misaligned teeth before orthodontic braces treatment",
       afterPhotoId: "1656514894252-fb336a3ad6a6",
       afterImageLabel: "Straight, beautifully aligned teeth after braces treatment complete",
+      localImage: "/treatments/images/braces.png",
+      localImageAlt: "Before and after comparison of teeth with metal braces straightened into an aligned smile",
     },
     careTitle: "Living with braces or aligners",
     care: [
@@ -925,6 +942,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Uneven and stained teeth before cosmetic smile design treatment",
       afterPhotoId: "1617812191081-2a24e3f30e45",
       afterImageLabel: "Beautifully designed, bright smile after cosmetic dental treatment",
+      localImage: "/treatments/images/cosmetic-dentistry.png",
+      localImageAlt: "Before and after comparison of a discolored smile transformed into a bright, balanced smile design",
     },
     careTitle: "Keeping your designed smile looking its best",
     care: [
@@ -1014,6 +1033,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Severely damaged tooth requiring extraction before removal",
       afterPhotoId: "1631217868264-e5b90bb7e133",
       afterImageLabel: "Clean, healing extraction site after tooth removal",
+      localImage: "/treatments/images/tooth-extraction.png",
+      localImageAlt: "Before and after comparison of a tooth being extracted and the clean, healing extraction site",
     },
     careTitle: "Healing after an extraction",
     care: [
@@ -1115,6 +1136,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Child's first dental visit before pediatric examination",
       afterPhotoId: "1631051103633-24959376b92d",
       afterImageLabel: "Happy, healthy child smiling after positive dental experience",
+      localImage: "/treatments/images/kids-dentistry.png",
+      localImageAlt: "Before and after comparison of a child's dental exam showing a decayed tooth and a healthy, cavity-free smile",
     },
     careTitle: "Helping at home",
     care: [
@@ -1141,8 +1164,8 @@ export const treatments: Treatment[] = [
       "Custom, removable replacement teeth that restore your ability to chew, speak, and smile with confidence.",
     cardPhotoId: "1562330743-fbc6ef07ca78",
     cardImageLabel: "Denture model on a display rack",
-    heroPhotoId: "1473232117216-c950d4ef2e14",
-    heroImageLabel: "Custom denture model",
+    heroPhotoId: "1562330743-fbc6ef07ca78",
+    heroImageLabel: "Denture model on a display rack",
     tagline: "A full, confident smile — and the ability to eat and speak comfortably again.",
     overviewTitle: "Complete vs. partial dentures",
     overview:
@@ -1215,6 +1238,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Multiple missing teeth before complete denture restoration",
       afterPhotoId: "1473232117216-c950d4ef2e14",
       afterImageLabel: "Complete smile restored with custom-fitted replacement dentures",
+      localImage: "/treatments/images/dentures.png",
+      localImageAlt: "Before and after comparison of missing and worn teeth restored with a complete, natural-looking denture",
     },
     careTitle: "Caring for your dentures",
     care: [
@@ -1316,6 +1341,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Stained and yellowed teeth before professional whitening treatment",
       afterPhotoId: "1567516364473-233c4b6fcfbe",
       afterImageLabel: "Bright, white smile after professional teeth whitening procedure",
+      localImage: "/treatments/images/cosmetic-dentistry.png",
+      localImageAlt: "Before and after comparison of stained teeth brightened by several shades after professional whitening",
     },
     careTitle: "Making your results last",
     care: [
@@ -1412,6 +1439,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Inflamed and diseased gum tissue before gum disease treatment",
       afterPhotoId: "1681939282781-341ac4f61996",
       afterImageLabel: "Healthy, pink gums after successful gum disease treatment",
+      localImage: "/treatments/images/GummingTreatment.png",
+      localImageAlt: "Before and after comparison of inflamed, tartar-lined gums treated to a firm, healthy pink finish",
     },
     careTitle: "Protecting your gums long-term",
     care: [
@@ -1504,6 +1533,8 @@ export const treatments: Treatment[] = [
       beforeImageLabel: "Impacted wisdom tooth on dental X-ray before extraction",
       afterPhotoId: "1657470179447-0f5aa16daa91",
       afterImageLabel: "Healed extraction site after successful wisdom tooth removal",
+      localImage: "/treatments/images/wisdom-tooth.png",
+      localImageAlt: "Before and after comparison of an impacted wisdom tooth and the healed extraction site",
     },
     careTitle: "Recovering from wisdom tooth removal",
     care: [

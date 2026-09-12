@@ -34,17 +34,19 @@ export function Navbar() {
               Services <ChevronDown className={`h-3.5 w-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
             </button>
             {servicesOpen && (
-              <div className="absolute left-1/2 top-full mt-4 max-h-[min(65vh,28rem)] w-56 -translate-x-1/2 overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[hsl(var(--surface-dark))] p-2 shadow-xl">
-                {treatments.map((treatment) => (
-                  <Link
-                    key={treatment.slug}
-                    to={`/treatments/${treatment.slug}`}
-                    onClick={() => setServicesOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-                  >
-                    {treatment.name}
-                  </Link>
-                ))}
+              <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-4">
+                <div className="max-h-[min(65vh,28rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[hsl(var(--surface-dark))] p-2 shadow-xl">
+                  {treatments.map((treatment) => (
+                    <Link
+                      key={treatment.slug}
+                      to={`/treatments/${treatment.slug}`}
+                      onClick={() => setServicesOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      {treatment.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>

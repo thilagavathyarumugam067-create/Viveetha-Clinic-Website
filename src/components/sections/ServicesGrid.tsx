@@ -40,9 +40,9 @@ export function ServicesGrid() {
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <span className="mb-3 inline-flex rounded-full bg-[hsl(var(--primary-light))] px-3 py-1 text-[0.65rem] font-semibold tracking-[0.08em] text-[hsl(var(--primary))]">
+                {/* <span className="mb-3 inline-flex rounded-full bg-[hsl(var(--primary-light))] px-3 py-1 text-[0.65rem] font-semibold tracking-[0.08em] text-[hsl(var(--primary))]">
                   {t.priceLabel}
-                </span>
+                </span> */}
                 <h3 className="mb-2 text-[0.95rem] font-bold text-[hsl(var(--surface-dark))]">{t.name}</h3>
                 <p className="text-[0.78rem] font-light leading-[1.65] text-[hsl(var(--muted-foreground))]">
                   {t.shortDescription}

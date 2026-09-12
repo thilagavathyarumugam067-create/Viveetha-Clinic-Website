@@ -9,7 +9,6 @@ import type { Treatment } from "@/data/treatments";
 
 export function TreatmentHero({ treatment }: { treatment: Treatment }) {
   const { openBooking } = useBookingModal();
-
   return (
     <section className="relative flex min-h-[52vh] items-end overflow-hidden md:min-h-[58vh]">
       <div className="absolute inset-0 z-0">
@@ -42,14 +41,14 @@ export function TreatmentHero({ treatment }: { treatment: Treatment }) {
           <span className="text-white/80">{treatment.name}</span>
         </motion.nav>
 
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mb-4 text-[0.62rem] font-semibold tracking-[0.12em] text-[hsl(var(--primary))]"
         >
           {treatment.priceLabel} · {treatment.duration.toUpperCase()}
-        </motion.p>
+        </motion.p> */}
 
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
