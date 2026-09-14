@@ -1,12 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
 
 :root {
   --background: 210 42% 5%;          /* deep dark navy #060C14 */
   --foreground: 0 0% 98%;            /* white */
   --surface-dark: 210 38% 8%;        /* slightly lighter dark #0A1520 */
   --surface-light: 213 25% 96%;      /* cool off-white #EEF2F7 */
-  --primary: 180 91% 39%;            /* teal #0BB8B8 */
+  --primary: 180 91% 27%;            /* accessible teal */
   --primary-light: 180 70% 95%;      /* pale teal tint #EBF9F9 */
   --primary-foreground: 0 0% 100%;
   --muted-foreground: 213 15% 55%;   /* cool grey #7A8BA0 */

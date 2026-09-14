@@ -12,7 +12,13 @@ export function TreatmentHero({ treatment }: { treatment: Treatment }) {
   return (
     <section className="relative flex min-h-[52vh] items-end overflow-hidden md:min-h-[58vh]">
       <div className="absolute inset-0 z-0">
-        <StockImage photoId={treatment.heroPhotoId} alt={treatment.heroImageLabel} width={1600} />
+        <StockImage
+          photoId={treatment.heroPhotoId}
+          alt={treatment.heroImageLabel}
+          width={1600}
+          priority
+          sizes="100vw"
+        />
       </div>
       <div
         className="absolute inset-0 z-[1]"

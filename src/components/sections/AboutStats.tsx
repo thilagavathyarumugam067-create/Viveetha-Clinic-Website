@@ -85,8 +85,11 @@ export function AboutStats() {
       >
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
           <img
-            src="/Dr.Viveetha.png"
+            src="/Dr.Viveetha.webp"
             alt="Dr. Viveetha, owner and lead dental specialist"
+            width={384}
+            height={512}
+            decoding="async"
             className="block h-full w-full object-cover object-center"
           />
         </div>

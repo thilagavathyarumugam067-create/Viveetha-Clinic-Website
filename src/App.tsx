@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
 
 import { BookingModal } from "@/components/booking/BookingModal";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -8,8 +9,11 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ScrollManager } from "@/components/layout/ScrollManager";
 import { BookingModalProvider } from "@/context/BookingModalContext";
 import { Home } from "@/pages/Home";
-import { NotFound } from "@/pages/NotFound";
-import { TreatmentDetail } from "@/pages/TreatmentDetail";
+
+const NotFound = lazy(() => import("@/pages/NotFound").then(({ NotFound }) => ({ default: NotFound })));
+const TreatmentDetail = lazy(() =>
+  import("@/pages/TreatmentDetail").then(({ TreatmentDetail }) => ({ default: TreatmentDetail })),
+);
 
 function App() {
   return (
@@ -18,11 +22,13 @@ function App() {
       <ScrollManager />
       <Navbar />
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/treatments/:slug" element={<TreatmentDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/treatments/:slug" element={<TreatmentDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <FloatingWhatsApp />

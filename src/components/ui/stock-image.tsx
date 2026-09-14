@@ -7,6 +7,9 @@ interface StockImageProps {
   className?: string;
   /** Requested source width in px; Unsplash's imgix backend resizes/compresses server-side. */
   width?: number;
+  /** Only set for the page's above-the-fold LCP image. */
+  priority?: boolean;
+  sizes?: string;
 }
 
 /**
@@ -14,7 +17,7 @@ interface StockImageProps {
  * commercial and non-commercial use, no permission required). Renders as a
  * normal <img> filling its parent; wrap in a sized/positioned container.
  */
-export function StockImage({ photoId, alt, className, width = 1200 }: StockImageProps) {
+export function StockImage({ photoId, alt, className, width = 1200, priority = false, sizes }: StockImageProps) {
   const src = `https://images.unsplash.com/photo-${photoId}?w=${width}&q=80&auto=format&fit=crop`;
   const srcSet = [480, 768, 1200, 1600]
     .map((w) => `https://images.unsplash.com/photo-${photoId}?w=${w}&q=80&auto=format&fit=crop ${w}w`)
@@ -24,9 +27,10 @@ export function StockImage({ photoId, alt, className, width = 1200 }: StockImage
     <img
       src={src}
       srcSet={srcSet}
-      sizes="(min-width: 1024px) 50vw, 100vw"
+      sizes={sizes ?? "(min-width: 1024px) 50vw, 100vw"}
       alt={alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={cn("block h-full w-full object-cover object-center", className)}
     />

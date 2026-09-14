@@ -1,12 +1,11 @@
 import type { Variants } from "motion/react";
 
-/** Staggered blur-up entrance used across every section. */
+/** Staggered entrance used across every section. */
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 22 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.55, ease: "easeOut", delay: i * 0.1 },
   }),
 };

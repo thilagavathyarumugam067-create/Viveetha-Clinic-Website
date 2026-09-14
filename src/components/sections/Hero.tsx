@@ -35,7 +35,7 @@ export function Hero({
         animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.07, 1] }}
         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
       >
-        <StockImage photoId={photoId} alt={imageLabel} width={1600} />
+        <StockImage photoId={photoId} alt={imageLabel} width={1600} priority sizes="100vw" />
       </motion.div>
 
       {/* Left-to-right fade for text legibility */}
@@ -76,8 +76,8 @@ export function Hero({
                   <motion.span
                     key={word}
                     custom={i}
-                    initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    initial={{ opacity: 0, y: 22 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, ease: "easeOut", delay: i * 0.08 }}
                     className={`inline-block mr-[0.28em] ${line.teal ? "text-[hsl(var(--primary))]" : ""}`}
                   >
