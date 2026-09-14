@@ -90,7 +90,12 @@ export function ProgressSteps() {
               className="grid grid-cols-1 items-center gap-8 md:grid-cols-[220px_1fr]"
             >
               <div className="h-[140px] w-full overflow-hidden rounded-xl md:h-[150px]">
-                <StockImage photoId={current.photoId} alt={current.imageLabel} width={480} />
+                <StockImage
+                  photoId={current.photoId}
+                  alt={current.imageLabel}
+                  width={480}
+                  sizes="(min-width: 768px) 220px, 100vw"
+                />
               </div>
               <div>
                 <p className="mb-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--primary))]">

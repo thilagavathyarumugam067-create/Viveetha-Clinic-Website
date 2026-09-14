@@ -31,7 +31,12 @@ export function RelatedTreatments({ slug }: { slug: string }) {
             >
               <div className="h-[120px] overflow-hidden">
                 <div className="h-full w-full transition-transform duration-[220ms] ease-out group-hover:scale-105">
-                  <StockImage photoId={t.cardPhotoId} alt={t.cardImageLabel} width={480} />
+                  <StockImage
+                    photoId={t.cardPhotoId}
+                    alt={t.cardImageLabel}
+                    width={480}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                  />
                 </div>
               </div>
               <div className="p-5">

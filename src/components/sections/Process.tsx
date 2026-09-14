@@ -68,7 +68,12 @@ export function Process() {
               {step.number}
             </div>
             <div className="mb-5 h-[130px] overflow-hidden rounded-xl">
-              <StockImage photoId={step.photoId} alt={step.imageLabel} width={480} />
+              <StockImage
+                photoId={step.photoId}
+                alt={step.imageLabel}
+                width={480}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
             </div>
             <div className="mb-3 flex items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-[0.65rem] font-bold text-white">

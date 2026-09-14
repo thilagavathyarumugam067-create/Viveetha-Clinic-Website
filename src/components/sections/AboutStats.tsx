@@ -71,6 +71,7 @@ export function AboutStats() {
             photoId="1629909613654-28e377c37b09"
             alt="Modern dental clinic interior — clean white exam room, dental chair, bright and welcoming"
             width={480}
+            sizes="(min-width: 768px) 210px, 100vw"
           />
         </div>
       </motion.div>
@@ -86,9 +87,11 @@ export function AboutStats() {
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
           <img
             src="/Dr.Viveetha.webp"
+            srcSet="/Dr.Viveetha-96.webp 96w, /Dr.Viveetha-192.webp 192w, /Dr.Viveetha.webp 384w"
+            sizes="56px"
             alt="Dr. Viveetha, owner and lead dental specialist"
-            width={384}
-            height={512}
+            width={96}
+            height={128}
             decoding="async"
             className="block h-full w-full object-cover object-center"
           />

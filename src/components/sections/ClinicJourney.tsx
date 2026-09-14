@@ -126,7 +126,7 @@ export function ClinicJourney() {
         className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5"
       >
         <div className="relative h-[300px] sm:h-[380px]">
-          <StockImage photoId={currentPhoto.photoId} alt={currentPhoto.alt} width={1200} />
+          <StockImage photoId={currentPhoto.photoId} alt={currentPhoto.alt} width={1200} sizes="100vw" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-16 sm:px-7">
             <figcaption className="text-sm font-semibold text-white sm:text-base">{currentPhoto.label}</figcaption>
             <span className="shrink-0 text-xs text-white/65">{activePhoto + 1} / {CAMP_PHOTOS.length}</span>

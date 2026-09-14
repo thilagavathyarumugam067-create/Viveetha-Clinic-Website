@@ -36,7 +36,12 @@ export function ServicesGrid() {
             >
               <div className="h-[148px] overflow-hidden">
                 <div className="h-full w-full transition-transform duration-[220ms] ease-out group-hover:scale-105">
-                  <StockImage photoId={t.cardPhotoId} alt={t.cardImageLabel} width={480} />
+                  <StockImage
+                    photoId={t.cardPhotoId}
+                    alt={t.cardImageLabel}
+                    width={480}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  />
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-5">

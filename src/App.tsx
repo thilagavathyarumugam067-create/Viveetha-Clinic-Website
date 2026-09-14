@@ -1,7 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import { lazy, Suspense } from "react";
 
-import { BookingModal } from "@/components/booking/BookingModal";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { MetaPixel } from "@/components/layout/MetaPixel";
@@ -13,6 +12,9 @@ import { Home } from "@/pages/Home";
 const NotFound = lazy(() => import("@/pages/NotFound").then(({ NotFound }) => ({ default: NotFound })));
 const TreatmentDetail = lazy(() =>
   import("@/pages/TreatmentDetail").then(({ TreatmentDetail }) => ({ default: TreatmentDetail })),
+);
+const BookingModal = lazy(() =>
+  import("@/components/booking/BookingModal").then(({ BookingModal }) => ({ default: BookingModal })),
 );
 
 function App() {
@@ -32,7 +34,9 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <BookingModal />
+      <Suspense fallback={null}>
+        <BookingModal />
+      </Suspense>
     </BookingModalProvider>
   );
 }

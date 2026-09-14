@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StockImage } from "@/components/ui/stock-image";
 import { useBookingModal } from "@/context/BookingModalContext";
+import { SITE } from "@/data/site";
 
 export function PhotoCTA() {
   const { openBooking } = useBookingModal();
@@ -14,6 +15,7 @@ export function PhotoCTA() {
           photoId="1611075384322-731537ad7971"
           alt="Happy dental patient giving a thumbs up after treatment"
           width={1600}
+          sizes="100vw"
         />
       </div>
       <div
@@ -46,8 +48,8 @@ export function PhotoCTA() {
             Online Consultation
           </Button>
           <Button variant="ghost" size="lg" asChild>
-            <a href="tel:+18005592648">
-              <Phone className="h-4 w-4" />8508502803
+            <a href={SITE.phoneHref}>
+              <Phone className="h-4 w-4" />{SITE.phone}
             </a>
           </Button>
         </div>

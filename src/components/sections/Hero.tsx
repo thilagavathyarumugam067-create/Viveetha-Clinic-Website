@@ -23,7 +23,6 @@ export function Hero({
   imageLabel = "Dentist examining a smiling patient's teeth in the dental chair, bright clinic light",
   photoId = "1663755489920-5e09f66d011a",
 }: HeroProps) {
-  let wordIndex = 0;
   const reduceMotion = useReducedMotion();
   const { openBooking } = useBookingModal();
 
@@ -53,57 +52,37 @@ export function Hero({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-12 pt-28 md:px-[60px] md:pb-14">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-7 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--primary))]/30 bg-[hsl(var(--primary))]/15 px-4 py-1.5"
-        >
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--primary))]/30 bg-[hsl(var(--primary))]/15 px-4 py-1.5">
           <motion.span
             className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]"
             animate={reduceMotion ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />
           <span className="text-[0.62rem] font-semibold tracking-[0.12em] text-[hsl(var(--primary))]">{badgeText}</span>
-        </motion.div>
+        </div>
 
         <h1 className="mb-6 max-w-[580px] text-[clamp(2.35rem,9vw,5.5rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-white sm:text-[clamp(2.8rem,5.5vw,5.5rem)]">
-          {HEADLINE_LINES.map((line, li) => (
-            <span key={li} className="block">
+          {HEADLINE_LINES.map((line) => (
+            <span key={line.words.join("-")} className="block">
               {line.words.map((word) => {
-                const i = wordIndex++;
                 return (
-                  <motion.span
+                  <span
                     key={word}
-                    custom={i}
-                    initial={{ opacity: 0, y: 22 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, ease: "easeOut", delay: i * 0.08 }}
                     className={`inline-block mr-[0.28em] ${line.teal ? "text-[hsl(var(--primary))]" : ""}`}
                   >
                     {word}
-                  </motion.span>
+                  </span>
                 );
               })}
             </span>
           ))}
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mb-10 max-w-[380px] text-[0.92rem] font-light leading-[1.75] text-white/55"
-        >
+        <p className="mb-10 max-w-[380px] text-[0.92rem] font-light leading-[1.75] text-white/55">
           One Place for Every Smile - Your Complete Dental Care Destination
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.65 }}
-          className="mb-12 flex w-full max-w-[500px] flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-        >
+        <div className="mb-12 flex w-full max-w-[500px] flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => openBooking()}>
             Book Appointment →
           </Button>
@@ -121,7 +100,7 @@ export function Hero({
           >
             <Phone className="h-4 w-4" />{SITE.phone}
           </a>
-        </motion.div>
+        </div>
 
         {/* <motion.div
           initial={{ opacity: 0, y: 16 }}

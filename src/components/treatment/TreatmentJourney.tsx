@@ -35,7 +35,12 @@ export function TreatmentJourney({ treatment }: { treatment: Treatment }) {
             className="relative rounded-2xl border border-white/[0.08] bg-white/[0.04] p-6"
           >
             <div className="mb-5 h-[150px] overflow-hidden rounded-xl">
-              <StockImage photoId={step.photoId} alt={step.imageLabel} width={480} />
+              <StockImage
+                photoId={step.photoId}
+                alt={step.imageLabel}
+                width={480}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
             </div>
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">

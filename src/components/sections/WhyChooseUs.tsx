@@ -55,6 +55,7 @@ export function WhyChooseUs() {
             photoId="1758205307854-5f0b57c27f17"
             alt="Dental team of professionals working together in clinic"
             width={768}
+            sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </motion.div>
       </div>
