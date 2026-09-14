@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,19 +22,13 @@ export function Hero({
   imageLabel = "Dentist examining a smiling patient's teeth in the dental chair, bright clinic light",
   photoId = "1663755489920-5e09f66d011a",
 }: HeroProps) {
-  const reduceMotion = useReducedMotion();
   const { openBooking } = useBookingModal();
 
   return (
     <section className="relative flex min-h-[80vh] items-end overflow-hidden md:min-h-[90vh]">
-      <motion.div
-        className="absolute inset-0 z-0"
-        initial={{ scale: 1 }}
-        animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.07, 1] }}
-        transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-      >
+      <div className="hero-background absolute inset-0 z-0">
         <StockImage photoId={photoId} alt={imageLabel} width={1600} priority sizes="100vw" />
-      </motion.div>
+      </div>
 
       {/* Left-to-right fade for text legibility */}
       <div
@@ -53,11 +46,7 @@ export function Hero({
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-12 pt-28 md:px-[60px] md:pb-14">
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--primary))]/30 bg-[hsl(var(--primary))]/15 px-4 py-1.5">
-          <motion.span
-            className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]"
-            animate={reduceMotion ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <span className="hero-pulse h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]" />
           <span className="text-[0.62rem] font-semibold tracking-[0.12em] text-[hsl(var(--primary))]">{badgeText}</span>
         </div>
 
@@ -116,23 +105,17 @@ export function Hero({
         </motion.div> */}
       </div>
 
-      <motion.button
+      <button
         type="button"
         aria-label="Scroll to explore"
         onClick={() => document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" })}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.1 }}
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/50 transition-colors hover:text-white/80 md:flex"
+        className="hero-scroll absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/50 transition-colors hover:text-white/80 md:flex"
       >
         <span className="text-[0.6rem] font-medium tracking-[0.16em] uppercase">Scroll</span>
-        <motion.span
-          animate={reduceMotion ? {} : { y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <span className="hero-scroll-icon">
           <ChevronDown className="h-4 w-4" />
-        </motion.span>
-      </motion.button>
+        </span>
+      </button>
     </section>
   );
 }
