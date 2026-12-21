@@ -16,7 +16,7 @@ const HOME_FAQS: TreatmentFaq[] = [
   },
   {
     q: "How often should I come in for a check-up?",
-    a: "We recommend a dental check-up and professional cleaning every 6 months. Some patients may benefit from more frequent visits — your dentist will advise based on your individual needs.",
+    a: "We recommend a dental check-up and professional cleaning every 6 months.",
   },
   {
     q: "Do you offer payment plans?",

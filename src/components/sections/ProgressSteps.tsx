@@ -17,7 +17,7 @@ const STEPS: StepContent[] = [
     label: "Smile Assessment",
     description:
       "We start with a complete picture — digital X-rays, a hands-on exam, and a conversation about what you want from your smile.",
-    highlights: ["Digital X-rays and full oral exam", "Bite and jaw alignment checked", "Your goals and concerns discussed"],
+    highlights: ["X-rays and full oral exam", "Bite and jaw alignment checked", "Your goals and concerns discussed"],
     photoId: "1600170311833-c2cf5280ce49",
     imageLabel: "Dentist reviewing a digital scan during a smile assessment",
   },
@@ -32,7 +32,7 @@ const STEPS: StepContent[] = [
   {
     label: "Treatment Process",
     description:
-      "From a routine cleaning to a full smile makeover, treatment is delivered with modern technology and a gentle touch, at a pace that respects your comfort.",
+      "From a routine cleaning to a full smile makeover, you're in the hands of specialists with 15+ years of experience, using modern technology, a gentle touch, and a pace that respects your comfort.",
     highlights: ["Modern, minimally invasive techniques", "Comfort options for anxious patients", "Progress checked at every step"],
     photoId: "1662837625421-5fd8ed6131a0",
     imageLabel: "Dentist performing treatment on a patient",

@@ -32,7 +32,7 @@ export function useCountUp<T extends HTMLElement>(target: number, duration = 140
             const start = performance.now();
             function tick(now: number) {
               const progress = Math.min((now - start) / duration, 1);
-              setValue(Math.round(EASE(progress) * target));
+              setValue(Math.round(EASE(progress) * target * 10) / 10);
               if (progress < 1) requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);

@@ -5,12 +5,22 @@ import { StockImage } from "@/components/ui/stock-image";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 import { useCountUp } from "@/lib/useCountUp";
 
-function Stat({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+function Stat({
+  value,
+  suffix,
+  label,
+  decimals = 0,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+  decimals?: number;
+}) {
   const { ref, value: current } = useCountUp<HTMLDivElement>(value);
   return (
     <div ref={ref}>
       <div className="text-[2.8rem] font-extrabold leading-[1] tracking-[-0.03em] text-[hsl(var(--surface-dark))]">
-        {current}
+        {current.toFixed(decimals)}
         {suffix}
       </div>
       <div className="mt-1 text-[0.7rem] font-normal text-[hsl(var(--muted-foreground))]">{label}</div>
@@ -56,7 +66,7 @@ export function AboutStats() {
         </p>
 
         <div className="flex min-w-0 flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-10 md:gap-12">
-          <Stat value={99.5} suffix="%" label="Satisfaction Rate" />
+        <Stat value={99.9} suffix="%" label="Satisfaction Rate" decimals={1} />
           <Stat value={2} suffix="k+" label="Smiles Transformed" />
           <div>
             <div className="text-[2.2rem] font-extrabold leading-[1] tracking-[-0.03em] text-[hsl(var(--surface-dark))] sm:text-[2.8rem]">
@@ -99,7 +109,7 @@ export function AboutStats() {
         <div>
           <p className="text-[0.9rem] font-bold text-[hsl(var(--surface-dark))]">Dr. Sri Viveetha Varshini K</p>
           <p className="mt-1 text-[0.72rem] font-normal text-[hsl(var(--muted-foreground))]">
-            Owner and Chief Dental Specialist
+            Founder and Chief Dental Surgeon
           </p>
         </div>
       </motion.div>

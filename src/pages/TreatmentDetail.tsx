@@ -23,7 +23,7 @@ export function TreatmentDetail() {
       <TreatmentOverview treatment={treatment} />
       <TreatmentOptions treatment={treatment} />
       <TreatmentJourney treatment={treatment} />
-      {treatment.slug !== "dental-checkup" && <BeforeAfter treatment={treatment} />}
+      {/* {treatment.slug !== "dental-checkup" && <BeforeAfter treatment={treatment} />} */}
       <TreatmentCare treatment={treatment} />
       <RelatedTreatments slug={treatment.slug} />
       <FAQ

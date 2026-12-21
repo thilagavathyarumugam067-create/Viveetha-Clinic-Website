@@ -14,12 +14,7 @@ const MILESTONES = [
   },
   {
     value: "10+",
-    label: "Certificates",
-    icon: Award,
-  },
-  {
-    value: "10+",
-    label: "School dental camps",
+    label: "Dental camps",
     icon: School,
   },
 ];
@@ -29,11 +24,6 @@ const CAMP_PHOTOS = [
     photoId: "1509062522246-3755977927d7",
     alt: "Children participating in a school health education activity",
     label: "School awareness sessions",
-  },
-  {
-    photoId: "1576091160399-112ba8d25d1d",
-    alt: "Healthcare professional speaking with children in a classroom",
-    label: "Dental health education",
   },
   {
     photoId: "1504159506876-f8338247a14a",
@@ -74,12 +64,12 @@ export function ClinicJourney() {
           Growing with every smile we care for.
         </h2>
         <p className="mt-4 text-[0.9rem] font-light leading-[1.75] text-white/60">
-          From everyday family dentistry to bringing oral-health education into local schools, Dr. Viveetha&apos;s work
+          From everyday family dentistry to bringing oral-health education into local schools, Dr.Viveetha Multispeciality Dental Clinic work
           is built around healthier, more confident communities.
         </p>
       </motion.div>
 
-      <div className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
+      <div className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
         {MILESTONES.map((milestone, index) => {
           const Icon = milestone.icon;
           return (
@@ -109,7 +99,7 @@ export function ClinicJourney() {
       >
         <div>
           <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--primary))]">
-            School Dental Camps
+            Dental Camps
           </p>
           <h3 className="mt-2 text-xl font-bold text-white">Making oral health education accessible.</h3>
         </div>
