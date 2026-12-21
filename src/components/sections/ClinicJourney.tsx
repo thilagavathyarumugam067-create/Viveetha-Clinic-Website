@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Award, HeartPulse, School } from "lucide-react";
+import { ArrowLeft, ArrowRight, HeartPulse, School } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Section } from "@/components/layout/Section";

@@ -2,7 +2,7 @@ import { Navigate, useParams } from "react-router-dom";
 
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { BeforeAfter } from "@/components/treatment/BeforeAfter";
+// import { BeforeAfter } from "@/components/treatment/BeforeAfter";
 import { RelatedTreatments } from "@/components/treatment/RelatedTreatments";
 import { TreatmentCare } from "@/components/treatment/TreatmentCare";
 import { TreatmentHero } from "@/components/treatment/TreatmentHero";
