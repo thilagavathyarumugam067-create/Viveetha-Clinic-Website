@@ -13,6 +13,19 @@ export interface TreatmentJourneyStep {
   imageLabel: string;
 }
 
+export type TreatmentTypeGroup = {
+  title: string;
+  intro?: string;
+  items: { name: string; description: string; bestFor?: string }[];
+};
+
+export type TreatmentComparison = {
+  title: string;
+  intro?: string;
+  columns: string[]; // first column is the row label, so leave it ""
+  rows: string[][];  // each row: [label, ...one value per column]
+};
+
 export interface TreatmentReasonGroup {
   title: string;
   points: string[];
@@ -51,6 +64,8 @@ export interface Treatment {
   howItWorks: string;
   reasonsTitle: string;
   reasons: TreatmentReasonGroup[];
+  typeGroups?: TreatmentTypeGroup[];
+  comparisons?: TreatmentComparison[];
   options?: TreatmentOption[];
   journeyTitle: string;
   journey: TreatmentJourneyStep[];
@@ -261,7 +276,7 @@ export const treatments: Treatment[] = [
     pricingNote: "Typically fully or partially covered under routine preventive care by most insurance plans.",
     faqs: [
       { q: "Is a professional cleaning painful?", a: "Most patients feel mild pressure or vibration, not pain. If you have sensitive gums, let your Dentist know — we can adjust technique or use a numbing gel or spray." },
-     { q: "Why do I feel gaps between my teeth after a cleaning?", a: "Tartar that had built up between your teeth has been cleared away, so the natural spaces feel more open. Your teeth haven't shifted. Any extra sensitivity usually settles within a few days." },
+      { q: "Why do I feel gaps between my teeth after a cleaning?", a: "Tartar that had built up between your teeth has been cleared away, so the natural spaces feel more open. Your teeth haven't shifted. Any extra sensitivity usually settles within a few days." },
       { q: "How is this different from scaling?", a: "A routine cleaning is preventive maintenance for healthy gums. Scaling (deep cleaning) treats early gum disease below the gumline and usually takes more time." },
       { q: "How often is a cleaning actually needed?", a: "Every six months for most people; every three to four months if you're prone to plaque buildup or have a history of gum disease." },
     ],
@@ -282,7 +297,7 @@ export const treatments: Treatment[] = [
       "Gum disease is an infection of the tissue that supports your teeth, caused by plaque and tartar building up along the gumline. It starts as gingivitis, with red, swollen gums that bleed easily, and is fully reversible at this stage. Left untreated, it becomes periodontitis, where the infection reaches the bone and can cause gum recession, loose teeth and tooth loss. Early treatment stops it in its tracks.",
     howItWorksTitle: "How gum disease is treated",
     howItWorks:
-      "Treatment depends on the stage. Early gingivitis often clears with a thorough professional cleaning and better home care. Established gum disease needs deep cleaning below the gumline to remove tartar and bacteria, with the root surfaces smoothed so the gums can heal and reattach. For stubborn pockets, medicated rinses or localized antibiotics may be added. Local anesthesia is used if the area is sensitive.",
+      "Treatment depends on the stage. Early gingivitis often clears with a thorough professional cleaning and better home care. Established gum disease needs deep cleaning below the gumline to remove tartar and bacteria, with the root surfaces smoothed so the gums can heal and reattach. For stubborn pockets, medicated rinses or localized antibiotics may be added.",
     reasonsTitle: "Gum disease: signs and risk factors",
     reasons: [
       {
@@ -362,8 +377,8 @@ export const treatments: Treatment[] = [
         title: "Ongoing",
         points: [
           "Soft-bristled brush along the gumline twice daily",
-          "Floss or use a water flosser once a day",
-          "Maintenance cleanings every 3–4 months if recommended",
+          "Water flosser once a day",
+          "Maintenance cleanings every six months if recommended",
           "Quit smoking and keep blood sugar controlled if you have diabetes",
         ],
       },
@@ -418,7 +433,7 @@ export const treatments: Treatment[] = [
         phase: "01",
         duration: "10 min",
         title: "Diagnosis & Numbing",
-        points: ["Cavity confirmed via exam or X-ray", "Area numbed for a comfortable procedure"],
+        points: ["Cavity confirmed via exam or X-ray if required", "Area numbed for a comfortable procedure"],
         photoId: "1606811971618-4486d14f3f99",
         imageLabel: "Dentist diagnosing a cavity before filling",
       },
@@ -434,7 +449,7 @@ export const treatments: Treatment[] = [
         phase: "03",
         duration: "15 min",
         title: "Composite Application",
-        points: ["Resin applied in layers, shade-matched to your tooth", "Each layer hardened with a curing light"],
+        points: ["A mild etching gel and bonding agent go on, followed by thin layers of composite hardened with a curing light.", "Each layer hardened with a curing light"],
         photoId: "1664529842504-5743d286ec1b",
         imageLabel: "Composite resin being applied to a tooth",
       },
@@ -502,7 +517,7 @@ export const treatments: Treatment[] = [
           "Persistent or throbbing tooth pain",
           "Sensitivity to hot or cold that lingers after the trigger is gone",
           "Swelling or a pimple-like bump on the gum",
-          "Noticeable darkening of the tooth",
+          "Deep Cavity of tooth",
         ],
       },
     ],
@@ -535,8 +550,8 @@ export const treatments: Treatment[] = [
       {
         phase: "04",
         duration: "20 min",
-        title: "Sealing & Crown Prep",
-        points: ["Canal filled and sealed", "Tooth prepared for a protective crown"],
+        title: "Sealing & Crown",
+        points: ["Canal filled and sealed", "Tooth prepared for a protective crown", "Crown fixed over the tooth for added strength and protection"],
         photoId: "1588776814546-1ffcf47267a5",
         imageLabel: "Dentist reviewing final root canal results",
       },
@@ -561,6 +576,7 @@ export const treatments: Treatment[] = [
     whyChoose: [
       { title: "Modern, gentler technique", body: "Today's root canals are comparable to getting a filling — far less discomfort than the reputation suggests." },
       { title: "Tooth-saving focus", body: "We prioritize keeping your natural tooth over extraction whenever possible." },
+      { title: "A specialist for root canals", body: "Your root canal is handled by a dedicated endodontic specialist, so the treatment is precise, efficient and done right the first time." },
     ],
     duration: "60–90 minutes, sometimes over two visits",
     pricingNote: "Often partially covered by insurance; a protective crown afterward is billed separately.",
@@ -587,7 +603,7 @@ export const treatments: Treatment[] = [
       "A crown covers and protects a single damaged tooth; a bridge replaces one or more missing teeth by anchoring a replacement to the teeth on either side of the gap. Both are custom-crafted to match your natural teeth and restore full chewing function.",
     howItWorksTitle: "How they're made and placed",
     howItWorks:
-      "Your tooth (or the teeth anchoring a bridge) is prepared and a precise impression is taken. A custom crown or bridge is fabricated in a dental lab to match your bite and shade, then permanently bonded in place at a follow-up visit.",
+      "Your tooth (or the teeth anchoring a bridge) is prepared and a precise impression is taken. A custom crown or bridge is fabricated in a dental lab to match your bite and shade, then permanently fixed in place at a follow-up visit.",
     reasonsTitle: "When a crown or bridge helps",
     reasons: [
       {
@@ -596,6 +612,50 @@ export const treatments: Treatment[] = [
           "A tooth weakened by a large filling or root canal",
           "A cracked or fractured tooth",
           "One or more missing teeth affecting your bite",
+        ],
+      },
+    ],
+    typeGroups: [
+      {
+        title: "Types of crowns",
+        intro: "The right material depends on where the tooth is and how much chewing force it takes.",
+        items: [
+          { name: "Zirconia", description: "Very strong and durable with a natural look.", bestFor: "Back teeth" },
+          { name: "All-ceramic / porcelain (e.max)", description: "The most natural-looking, closest to real enamel.", bestFor: "Front teeth" },
+          { name: "Porcelain-fused-to-metal (PFM)", description: "A metal base with a porcelain surface, strong and long-lasting.", bestFor: "Front or back teeth" },
+          { name: "Metal (gold or alloy)", description: "Extremely durable and gentle on opposing teeth, but visible.", bestFor: "Back molars" },
+          { name: "Temporary (resin or acrylic)", description: "A short-term crown worn while your permanent one is made.", bestFor: "Between visits" },
+        ],
+      },
+           {
+        title: "Types of bridges",
+        intro: "Bridges are made from different materials, and the right one depends on where the gap is and how much chewing force it takes.",
+        items: [
+          { name: "PFM (porcelain-fused-to-metal)", description: "A strong metal base with a porcelain surface, a proven and long-lasting choice.", bestFor: "Back teeth and long-span bridges" },
+          { name: "Zirconia", description: "Very strong and durable with a natural, tooth-colored look and no metal.", bestFor: "Back teeth and heavy chewing areas" },
+          { name: "E-max (lithium disilicate)", description: "The most natural-looking, with a translucency close to real enamel.", bestFor: "Front teeth and short bridges" },
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        title: "Compare crown types",
+        columns: ["", "Zirconia", "All-ceramic", "PFM", "Metal"],
+        rows: [
+          ["Natural look", "Very good", "Best", "Good", "Visible"],
+          ["Strength", "Very high", "Moderate to high", "High", "Very high"],
+          ["Best for", "Back teeth", "Front teeth", "Front or back", "Back molars"],
+          ["Gentle on opposing teeth", "Good", "Good", "Good", "Best"],
+        ],
+      },
+            {
+        title: "Compare bridge types",
+        columns: ["", "PFM", "Zirconia", "E-max"],
+        rows: [
+          ["Natural look", "Good", "Very good", "Best"],
+          ["Strength", "High", "Very high", "Moderate to high"],
+          ["Contains metal", "Yes", "No", "No"],
+          ["Best for", "Back teeth, long bridges", "Back teeth, heavy chewing", "Front teeth, short bridges"],
         ],
       },
     ],
@@ -613,7 +673,7 @@ export const treatments: Treatment[] = [
         phase: "02",
         duration: "20 min",
         title: "Impression",
-        points: ["Digital or physical impression taken for the lab", "Temporary restoration placed in the meantime"],
+        points: ["Digital or physical impression taken for the lab"],
         photoId: "1600170311833-c2cf5280ce49",
         imageLabel: "Dentist taking a digital impression for a crown",
       },
@@ -629,7 +689,7 @@ export const treatments: Treatment[] = [
         phase: "04",
         duration: "30 min",
         title: "Fitting & Bonding",
-        points: ["Final restoration checked for fit and bite", "Permanently bonded in place"],
+        points: ["Final restoration checked for fit and bite", "Permanently fixed in place"],
         photoId: "1662837625421-5fd8ed6131a0",
         imageLabel: "Dentist bonding a final crown in place",
       },
@@ -646,11 +706,11 @@ export const treatments: Treatment[] = [
     },
     careTitle: "Keeping your restoration in top shape",
     care: [
-      { title: "Daily care", points: ["Brush and floss normally around the restoration", "Avoid biting hard objects like ice or fingernails"] },
+      { title: "Daily care", points: ["Brush and water floss normally around the restoration", "Avoid biting hard objects like ice or fingernails"] },
       { title: "Longevity tips", points: ["A nightguard is recommended if you grind your teeth", "Regular check-ups catch any edge wear early"] },
     ],
     whyChoose: [
-      { title: "Built to last", body: "Crowns and bridges from Viveetha Clinic typically last 10–15 years with proper care." },
+      { title: "Built to last", body: "Crowns and bridges from Dr.Viveetha Multispeciality Dental Clinic typically last 10–15 years with proper care." },
       { title: "Matched to disappear", body: "Shade and shape are checked against your natural teeth before anything is finalized." },
     ],
     duration: "2 visits over 1–2 weeks",
@@ -669,25 +729,25 @@ export const treatments: Treatment[] = [
     shortDescription:
       "Permanent, natural-looking replacements for missing teeth — surgically placed and built to last a lifetime.",
     cardPhotoId: "1593022356769-11f762e25ed9",
-    cardImageLabel: "Dental implant model showing titanium post and crown structure",
+    cardImageLabel: "Dental implant model showing titanium crew and crown structure",
     heroPhotoId: "1593022356769-11f762e25ed9",
-    heroImageLabel: "Dental implant model showing titanium post and crown structure",
+    heroImageLabel: "Dental implant model showing titanium crew and crown structure",
     tagline: "A replacement tooth that acts like your own.",
     overviewTitle: "What makes implants different from other replacements",
     overview:
-      "A dental implant replaces the entire tooth — root included. A titanium post is placed in the jawbone where it fuses with bone over a few months (osseointegration), then a custom crown is attached on top. Unlike a bridge, implants don't rely on neighboring teeth for support, and unlike dentures, they don't shift or need removal.",
+      "A dental implant replaces the entire tooth — root included. A titanium crew is placed in the jawbone where it fuses with bone over a few months (osseointegration), then a custom crown is attached on top. Unlike a bridge, implants don't rely on neighboring teeth for support, and unlike dentures, they don't shift or need removal.",
     howItWorksTitle: "How an implant is placed",
     howItWorks:
-      "After 3D imaging maps your jawbone, the titanium post is surgically placed under local anesthesia. Over 3–6 months it fuses with the surrounding bone. Once integration is confirmed, a small connector piece (abutment) is attached, and a custom-matched crown completes the restoration — built to match your surrounding teeth in shape, size, and shade.",
-    reasonsTitle: "Why patients choose implants",
+      "After 3D imaging maps your jawbone, the titanium crew is surgically placed under local anesthesia. Over six months it fuses with the surrounding bone. Once integration is confirmed, a small connector piece (abutment) is attached, and a custom-matched crown completes the restoration — built to match your surrounding teeth in shape, size, and shade.",
+    reasonsTitle: "When a crown or bridge helps",
     reasons: [
       {
-        title: "Advantages over other options",
+        title: "Common reasons",
         points: [
-          "Doesn't require grinding down healthy neighboring teeth, unlike a bridge",
-          "Prevents the jawbone loss that happens under missing-tooth gaps",
-          "Functions and feels like a natural tooth when eating and speaking",
-          "Built to last decades with proper care",
+          "A tooth weakened by a large filling or root canal",
+          "A cracked or fractured tooth",
+          "One or more missing teeth affecting your bite",
+          "Planned and placed by a specialist, so the fit, bite and shade are right the first time",
         ],
       },
     ],
@@ -700,12 +760,16 @@ export const treatments: Treatment[] = [
       {
         name: "Implant-Supported Bridge",
         description: "Two or more implants anchoring a bridge that replaces several missing teeth in a row.",
-        benefits: ["Fewer implants needed than one per tooth", "Stable, fixed alternative to a removable partial"],
+        benefits: ["Fixed in place, so it feels and works like natural teeth"],
       },
-      {
+     {
         name: "All-on-4 / Full-Arch",
-        description: "A full arch of replacement teeth supported by as few as four strategically placed implants.",
-        benefits: ["Replaces an entire arch in a single treatment", "Fixed alternative to a full denture"],
+        description: "A full arch of replacement teeth supported by as few as four strategically placed implants, with precise impressions taken to custom-make your new teeth.",
+        benefits: [
+          "Replaces an entire arch in a single treatment",
+          "Fixed alternative to a full denture",
+          "Impressions taken for a custom fit, shade and bite",
+        ],
       },
     ],
     journeyTitle: "The implant journey, start to finish",
@@ -722,13 +786,13 @@ export const treatments: Treatment[] = [
         phase: "02",
         duration: "60–90 min",
         title: "Implant Placement",
-        points: ["Titanium post placed under local anesthesia", "Minimal discomfort with modern surgical technique"],
+        points: ["titanium crew placed under local anesthesia", "Minimal discomfort with modern surgical technique"],
         photoId: "1657470179447-0f5aa16daa91",
         imageLabel: "Surgical placement of a titanium dental implant",
       },
       {
         phase: "03",
-        duration: "3–6 months",
+        duration: "six months",
         title: "Healing & Integration",
         points: ["Implant fuses with the jawbone (osseointegration)", "Progress checked at scheduled follow-ups"],
         photoId: "1631217868264-e5b90bb7e133",
@@ -757,17 +821,18 @@ export const treatments: Treatment[] = [
     care: [
       {
         title: "Healing phase",
-        points: ["Stick to soft foods for the first few days", "Avoid smoking, which slows bone integration", "Keep the surgical site clean as instructed"],
+        points: ["Stick to soft foods for the first few days", "Avoid smoking / drinking, which slows bone integration", "Keep the surgical site clean as instructed"],
       },
       {
         title: "Long term",
-        points: ["Brush and floss around the implant like a natural tooth", "Keep up with 6-month check-ups to monitor bone health"],
+        points: ["Brush and water floss around the implant like a natural tooth", "Keep up with 6-month check-ups to monitor bone health"],
       },
     ],
     whyChoose: [
       { title: "3D-planned precision", body: "Digital planning means the implant is positioned exactly where bone density and your bite call for it." },
-      { title: "One team, start to finish", body: "Planning, placement, and the final crown are handled under one roof — no referral hand-offs." },
-    ],
+    { title: "One specialist team, start to finish", body: "Planning, placement, and the final crown are handled under one roof by specialists, so you're never passed on to someone else." },
+    // { title: "A specialist for everything", body: "Whatever your treatment, a dedicated specialist handles it, including your implant." },
+  ],
     duration: "4–8 months total, including healing",
     pricingNote: "Financing plans available; many insurance plans offer partial coverage for the crown portion.",
     faqs: [
@@ -807,21 +872,23 @@ export const treatments: Treatment[] = [
       },
     ],
     options: [
-      {
-        name: "Traditional Metal Braces",
-        description: "Durable stainless steel brackets and wires.",
-        benefits: ["Most affordable option", "Effective for complex cases"],
-      },
+    
       {
         name: "Ceramic Braces",
         description: "Tooth-coloured brackets that blend in with your teeth.",
         benefits: ["Far less noticeable than metal", "Equally effective as traditional braces"],
       },
       {
-        name: "Clear Aligners",
-        description: "Removable, custom-fitted plastic trays.",
-        benefits: ["Virtually invisible", "Removable for eating and cleaning"],
+        name: "Self-Ligating Metal Braces",
+        description: "Metal brackets with a built-in clip that holds the wire, so no elastic bands are needed.",
+        benefits: ["Less friction, so gentler tooth movement", "Easier to clean and often fewer adjustment visits"],
       },
+      {
+        name: "Self-Ligating Ceramic Braces",
+        description: "Tooth-coloured brackets with a built-in clip, combining a discreet look with a band-free design.",
+        benefits: ["Discreet and easier to keep clean", "Comfortable, with gentle, steady movement"],
+      },
+    
     ],
     journeyTitle: "The braces journey, step by step",
     journey: [
@@ -853,7 +920,7 @@ export const treatments: Treatment[] = [
         phase: "04",
         duration: "Every 4–8 weeks",
         title: "Ongoing Adjustments",
-        points: ["Wires tightened or new aligners issued", "Progress tracked against your original plan"],
+        points: ["Wires tightened for every 4-8 weeks", "Progress tracked against your original plan"],
         photoId: "1656514894252-fb336a3ad6a6",
         imageLabel: "Orthodontic adjustment visit",
       },
@@ -868,13 +935,14 @@ export const treatments: Treatment[] = [
       localImage: "/treatments/images/braces.png",
       localImageAlt: "Before and after comparison of teeth with metal braces straightened into an aligned smile",
     },
-    careTitle: "Living with braces or aligners",
+    careTitle: "Living with braces",
     care: [
       { title: "Daily care with braces", points: ["Specialized brushing around brackets and wires", "Avoid hard, sticky, or chewy foods"] },
       { title: "With clear aligners", points: ["Wear 20–22 hours a day for results to stay on track", "Clean trays daily"] },
     ],
     whyChoose: [
-      { title: "Options for every lifestyle", body: "From traditional metal to virtually invisible aligners, we fit the treatment to you." },
+      { title: "Specialist-led treatment", body: "Your braces are planned and monitored by our orthodontic specialists, from the first scan to the day they come off." },
+      { title: "Options for every lifestyle", body: "From traditional metal to discreet ceramic and self-ligating braces, we fit the treatment to you." },
       { title: "On-schedule monitoring", body: "Regular digital progress checks keep treatment moving as planned." },
     ],
     duration: "12–24 months depending on case complexity",
@@ -884,6 +952,130 @@ export const treatments: Treatment[] = [
       { q: "Do braces hurt?", a: "You'll feel some pressure for 2–3 days after placement or an adjustment. This is manageable with over-the-counter pain relief and soft foods." },
       { q: "Can adults get braces?", a: "Yes — a growing share of orthodontic patients are adults, often choosing ceramic braces or clear aligners for a more discreet option." },
       { q: "Will I need a retainer afterward?", a: "Yes, retainers are essential to keep your teeth from shifting back. We'll build a custom retention plan for you." },
+    ],
+  },
+    {
+    slug: "clear-aligners",
+    name: "Clear Aligners",
+    priceLabel: "FROM $3,000",
+    shortDescription:
+      "Virtually invisible, removable aligners that straighten your teeth without brackets or wires.",
+    cardPhotoId: "1720685193964-4529228a33c1",
+    cardImageLabel: "Clear aligner tray held next to teeth",
+    heroPhotoId: "1720685193964-4529228a33c1",
+    heroImageLabel: "Clear aligner tray held next to teeth",
+    tagline: "Straighter teeth, without anyone noticing.",
+    overviewTitle: "What clear aligners correct",
+    overview:
+      "Clear aligners are a series of custom-made, transparent trays that move your teeth a little at a time. They correct mild to moderate crowding, gaps and bite problems, and because you can take them out to eat, brush and floss, they fit easily into daily life.",
+    howItWorksTitle: "How aligners move your teeth",
+    howItWorks:
+      "Digital scans are used to plan every step of your tooth movement. You then receive a set of aligners, each worn for about one to two weeks, and each shifting your teeth slightly closer to the planned result. Check-ups every 6 to 8 weeks keep your progress on track.",
+    reasonsTitle: "Why patients choose clear aligners",
+    reasons: [
+      {
+        title: "Common reasons",
+        points: [
+          "A discreet option for adults and professionals",
+          "Mild to moderate crowding or gaps",
+          "Wanting to eat, brush and floss normally during treatment",
+          "Fewer emergency visits than with brackets and wires",
+          "Treatment planned and monitored by a specialist for a predictable result",
+        ],
+      },
+    ],
+    options: [
+      {
+        name: "3D Treatment Preview",
+        description: "A digital simulation of how your teeth will move, shown to you before treatment starts.",
+        benefits: ["See your expected final smile in advance", "Treatment length estimated up front"],
+      },
+      {
+        name: "Aligner Attachments & Fine-Tuning",
+        description: "Small tooth-coloured attachments and gentle reshaping that help aligners grip and move teeth precisely.",
+        benefits: ["Handles rotations and tougher movements", "Barely visible on your teeth"],
+      },
+      {
+        name: "Aligner Refinements",
+        description: "Extra aligner sets made mid-treatment to correct any small movements that haven't gone to plan.",
+        benefits: ["Keeps your results on track", "Fine-tunes the final bite and finish"],
+      },
+      {
+        name: "Retainers After Aligners",
+        description: "Custom clear or fixed retainers that hold your new smile in place once treatment is complete.",
+        benefits: ["Prevents teeth from shifting back", "Replacements available if lost or worn"],
+      },
+    ],
+    journeyTitle: "The aligner journey, step by step",
+    journey: [
+      {
+        phase: "01",
+        duration: "1 visit",
+        title: "Consultation & Scans",
+        points: ["Digital scans and X-rays map your bite", "We confirm whether aligners suit your case"],
+        photoId: "1600170311833-c2cf5280ce49",
+        imageLabel: "Digital scan used to plan aligner treatment",
+      },
+      {
+        phase: "02",
+        duration: "1 visit",
+        title: "3D Treatment Plan",
+        points: ["Your tooth movements are simulated step by step", "Timeline and costs reviewed together"],
+        photoId: "1631217868264-e5b90bb7e133",
+        imageLabel: "Specialist explaining an aligner treatment plan to a patient",
+      },
+      {
+        phase: "03",
+        duration: "30–45 min",
+        title: "Fitting Your First Aligners",
+        points: ["Attachments placed if needed", "Wear and care instructions provided"],
+        photoId: "1720685193964-4529228a33c1",
+        imageLabel: "Dentist fitting the first set of clear aligners",
+      },
+      {
+        phase: "04",
+        duration: "Every 6–8 weeks",
+        title: "Progress Check-ups",
+        points: ["Fit and tooth movement checked against your plan", "New aligner sets handed over"],
+        photoId: "1656514894252-fb336a3ad6a6",
+        imageLabel: "Aligner progress check-up",
+      },
+      {
+        phase: "05",
+        duration: "1 visit",
+        title: "Retainers",
+        points: ["Custom retainers fitted to hold your results", "Long-term retention plan explained"],
+        photoId: "1656514894252-fb336a3ad6a6",
+        imageLabel: "Dentist fitting a retainer after aligner treatment",
+      },
+    ],
+    beforeAfter: {
+      beforeLabel: "Crowded or gapped teeth",
+      afterLabel: "Straight, evenly aligned smile",
+      beforePhotoId: "1720685193964-4529228a33c1",
+      beforeImageLabel: "Crowded teeth before clear aligner treatment",
+      afterPhotoId: "1656514894252-fb336a3ad6a6",
+      afterImageLabel: "Straight, aligned teeth after clear aligner treatment",
+      localImage: "/treatments/images/aligners.png",
+      localImageAlt: "Before and after comparison of crowded teeth straightened with clear aligners",
+    },
+    careTitle: "Living with clear aligners",
+    care: [
+      { title: "Daily wear", points: ["Wear 20–22 hours a day for results to stay on track", "Remove only to eat, drink anything but water, and clean"] },
+      { title: "Cleaning", points: ["Brush your teeth before putting trays back in", "Rinse and clean trays daily, never with hot water"] },
+    ],
+    whyChoose: [
+      { title: "Plan you can see first", body: "A 3D preview shows how your teeth will move before you commit to treatment." },
+      { title: "Specialist-led, start to finish", body: "Your aligners are planned and monitored by our orthodontic specialists, from the first scan to your final retainer." },
+    ],
+    duration: "6–18 months depending on case complexity",
+    pricingNote: "Complimentary consultations with transparent pricing and payment plans available. Retainers and refinements may be charged separately.",
+    faqs: [
+      { q: "Are clear aligners right for everyone?", a: "Aligners work well for mild to moderate crowding, gaps and bite issues. More complex cases may need braces, or a combination of both. Your dentist will tell you honestly which suits you after the scans." },
+      { q: "How long does treatment take?", a: "Most cases take 6–18 months depending on complexity and how consistently you wear your aligners." },
+      { q: "Do aligners hurt?", a: "You may feel mild pressure for a few days when you start a new set. It usually settles quickly and is far less than most people expect." },
+      { q: "Can I eat with my aligners in?", a: "No. Take them out to eat and drink anything but water, then brush before putting them back in." },
+      { q: "Will I need a retainer afterward?", a: "Yes. Retainers are essential to keep your teeth from shifting back, and we'll build a custom retention plan for you." },
     ],
   },
   {
@@ -979,6 +1171,7 @@ export const treatments: Treatment[] = [
     whyChoose: [
       { title: "You approve the design first", body: "See your new smile before we touch a single tooth." },
       { title: "Combined-treatment expertise", body: "Whitening, veneers, and bonding planned together, not as disconnected add-ons." },
+        { title: "Planned by experienced hands", body: "One dentist guides your smile design from the first consultation to the final polish." },
     ],
     duration: "1–3 visits depending on the plan",
     pricingNote: "Pricing depends on which treatments are combined; a consultation gives you a full quote.",
@@ -1065,12 +1258,38 @@ export const treatments: Treatment[] = [
     },
     careTitle: "Healing after an extraction",
     care: [
-      { title: "First 24 hours", points: ["Bite on gauze to control bleeding as directed", "Avoid rinsing, spitting, or using a straw", "Stick to soft, cool foods"] },
-      { title: "Following days", points: ["Gentle salt-water rinses after 24 hours", "Avoid smoking while healing"] },
+      {
+        title: "Right after removal",
+        points: [
+          "Bite firmly on the gauze over the extraction site and remove it after one hour",
+          "If bleeding continues, place fresh gauze and bite on it for another hour",
+          "Swallow your saliva normally; repeated spitting or sucking can increase bleeding",
+          "Do not rinse or gargle",
+          "Do not touch the site with your fingers or tongue",
+          "Avoid hot and spicy foods",
+        ],
+      },
+      {
+        title: "First two days",
+        points: ["Apply an ice pack to the cheek near the extraction site about 3–4 times to reduce swelling"],
+      },
+      {
+        title: "Follow-up",
+        points: [
+          "If stitches were placed, return in 7–10 days to have them removed",
+          "Consult your dentist immediately if the wound does not heal",
+          "Visit your dentist once every six months",
+        ],
+      },
+      {
+        title: "Before your extraction",
+        points: ["Tell your dentist if you have high blood pressure, diabetes or any other medical condition"],
+      },
     ],
     whyChoose: [
       { title: "Comfort-focused", body: "Numbing and a gentle technique mean most patients feel far less than they expect." },
       { title: "Clear aftercare support", body: "You'll leave with written instructions and know exactly who to call with questions." },
+          { title: "Planned by experienced hands", body: "One dentist guides your smile design from the first consultation to the final polish." },
     ],
     duration: "20–40 minutes",
     pricingNote: "Simple extractions are typically covered by insurance; surgical extractions vary.",
@@ -1097,7 +1316,7 @@ export const treatments: Treatment[] = [
       "Pediatric visits are paced and explained for a child's comfort, from their very first tooth through their teenage years. We focus on building positive associations with the dentist early, alongside monitoring growth and development.",
     howItWorksTitle: "How we adapt care for children",
     howItWorks:
-      "Every visit is adapted to the child's age and comfort level — gentle language, a slower pace, and plenty of encouragement. We check for decay, monitor how permanent teeth are coming in, and offer preventive treatments like sealants and fluoride.",
+      "Every visit is adapted to the child's age and comfort level — gentle language, a slower pace, and plenty of encouragement. We check for decay, monitor how permanent teeth are coming in and how the jaws are growing, and offer preventive treatments like sealants and fluoride. If we spot an alignment or bite problem, we'll explain whether clip (braces) treatment is needed now or later.",
     reasonsTitle: "Why pediatric-focused care matters",
     reasons: [
       {
@@ -1106,6 +1325,15 @@ export const treatments: Treatment[] = [
           "Children's teeth and jaws are still developing",
           "Early cavities can affect the permanent teeth underneath",
           "Building comfort with the dentist early prevents anxiety later",
+        ],
+      },
+      {
+        title: "Jaw growth and alignment signs to watch",
+        points: [
+          "Crowded, gapped or forward-placed teeth",
+          "Upper and lower teeth that don't meet properly",
+          "A lower jaw that looks too far forward or back",
+          "Thumb sucking or mouth breathing that continues as your child grows",
         ],
       },
     ],
@@ -1119,6 +1347,16 @@ export const treatments: Treatment[] = [
         name: "Sealants & Fluoride",
         description: "Protective treatments for cavity-prone back teeth.",
         benefits: ["Reduces cavity risk significantly", "Quick, painless application"],
+      },
+      {
+        name: "Jaw Growth Guidance",
+        description: "Special appliances that help guide jaw development while your child is still growing.",
+        benefits: ["Makes use of natural growth", "May reduce the need for more complex treatment later"],
+      },
+      {
+        name: "Clip (Braces) Treatment",
+        description: "Braces to correct crowded, gapped or misaligned teeth, started at the right stage of development.",
+        benefits: ["Improves bite and alignment", "Makes teeth easier to clean"],
       },
     ],
     journeyTitle: "What a visit looks like",
@@ -1224,38 +1462,46 @@ export const treatments: Treatment[] = [
       },
     ],
     journeyTitle: "From impression to final fit",
-    journey: [
+       journey: [
       {
         phase: "01",
-        duration: "45 min",
-        title: "Consultation & Impressions",
-        points: ["Mouth measured and impressions taken", "Denture type discussed"],
+        duration: "30 min",
+        title: "Preliminary Impressions",
+        points: ["Consultation and denture type discussed", "Initial moulds taken with stock trays"],
         photoId: "1562330743-fbc6ef07ca78",
-        imageLabel: "Dentist taking impressions for dentures",
+        imageLabel: "Dentist taking preliminary impressions for dentures",
       },
       {
         phase: "02",
-        duration: "30 min",
-        title: "Trial Fitting",
-        points: ["A trial denture checked for fit, bite, and shade", "Adjustments made before the final version"],
-        photoId: "1473232117216-c950d4ef2e14",
-        imageLabel: "Trial denture fitting",
+        duration: "45 min",
+        title: "Final Impressions",
+        points: ["Custom trays made to fit your mouth", "Precise moulds taken for an accurate fit"],
+        photoId: "1600170311833-c2cf5280ce49",
+        imageLabel: "Final denture impression using a custom tray",
       },
       {
         phase: "03",
-        duration: "1–2 weeks",
-        title: "Final Fabrication",
-        points: ["Dentures custom-crafted to the approved trial", "Quality-checked before delivery"],
-        photoId: "1593022356769-11f762e25ed9",
-        imageLabel: "Custom dentures being crafted",
+        duration: "30 min",
+        title: "Jaw Relations & Bite Registration",
+        points: ["Relationship between your upper and lower jaws recorded", "Bite measured for comfortable chewing"],
+        photoId: "1663755489920-5e09f66d011a",
+        imageLabel: "Dentist recording jaw relation and bite",
       },
       {
         phase: "04",
         duration: "30 min",
-        title: "Fitting & Adjustment",
-        points: ["Final fit checked and adjusted for comfort", "Care instructions provided"],
+        title: "Wax Try-In",
+        points: ["Trial wax denture previews your look and fit", "Changes made before the final version"],
+        photoId: "1473232117216-c950d4ef2e14",
+        imageLabel: "Trial wax denture try-in",
+      },
+      {
+        phase: "05",
+        duration: "30 min",
+        title: "Final Placement",
+        points: ["Finished denture delivered and adjusted", "Final fit checked and care instructions given"],
         photoId: "1468493858157-0da44aaf1d13",
-        imageLabel: "Final denture fitting and adjustment",
+        imageLabel: "Final denture placement and adjustment",
       },
     ],
     beforeAfter: {
@@ -1270,9 +1516,31 @@ export const treatments: Treatment[] = [
     },
     careTitle: "Caring for your dentures",
     care: [
-      { title: "Daily denture care", points: ["Remove and rinse after eating", "Clean with a denture brush daily, not regular toothpaste", "Soak overnight as directed"] },
+      {
+        title: "Daily cleaning",
+        points: [
+          "Remove and rinse your dentures after meals to clear food debris",
+          "Brush them thoroughly at least once a day, before bed, to stop bacteria and food building up",
+          "Avoid whitening toothpaste and strong cleaning solutions, which can discolour or damage dentures",
+        ],
+      },
+      {
+        title: "Night-time and storage",
+        points: [
+          "Remove your dentures before sleeping to rest your gums and reduce pressure on the jawbone",
+          "Keep them soaking when not in use so they don't dry out or lose shape",
+        ],
+      },
+      {
+        title: "Mouth care and handling",
+        points: [
+          "Clean your gums, cheeks, tongue and palate regularly to prevent infection",
+          "Handle dentures carefully, as they can break if dropped",
+        ],
+      },
     ],
     whyChoose: [
+      { title: "A specialist for your dentures", body: "Your dentures are planned and fitted by a dedicated prosthodontist, a specialist in replacing missing teeth, for a comfortable and natural-looking result." },
       { title: "Fit checked before it's final", body: "A trial fitting means adjustments happen before your denture is finished, not after." },
       { title: "Ongoing adjustments included", body: "Your bite and gums change over time — we're here for the follow-up fittings." },
     ],
@@ -1330,35 +1598,43 @@ export const treatments: Treatment[] = [
     journey: [
       {
         phase: "01",
-        duration: "10 min",
-        title: "Shade Check & Prep",
-        points: ["Starting shade recorded for comparison", "Gums protected with a barrier gel"],
+        duration: "15 min",
+        title: "Exam & Shade Check",
+        points: ["Teeth and gums checked for cavities, gum disease and recession", "Plaque and tartar cleaned off if needed", "Starting shade recorded for comparison"],
         photoId: "1489278353717-f64c6ee8a4d2",
         imageLabel: "Dentist checking a patient's starting tooth shade",
       },
       {
         phase: "02",
-        duration: "45 min",
-        title: "Whitening Gel Application",
-        points: ["Professional-strength gel applied in stages", "Activated with light for faster results"],
-        photoId: "1654373535457-383a0a4d00f9",
-        imageLabel: "Close-up of whitening gel application on teeth",
+        duration: "15 min",
+        title: "Isolation & Gum Protection",
+        points: ["Lips protected with balm and gently held back", "Teeth kept dry with gauze", "Protective resin barrier applied along the gums and light-cured to prevent chemical burns"],
+        photoId: "1663755489920-5e09f66d011a",
+        imageLabel: "Gums being protected before teeth whitening",
       },
       {
         phase: "03",
         duration: "5 min",
-        title: "Rinse & Reveal",
-        points: ["Gel rinsed away between application rounds", "New shade compared to your starting point"],
-        photoId: "1567516364473-233c4b6fcfbe",
-        imageLabel: "Patient's brightened smile revealed after treatment",
+        title: "Gel Application",
+        points: ["Professional-strength peroxide gel brushed onto the front of your teeth"],
+        photoId: "1654373535457-383a0a4d00f9",
+        imageLabel: "Close-up of whitening gel application on teeth",
       },
       {
         phase: "04",
-        duration: "5 min",
-        title: "Take-Home Care Kit",
-        points: ["Sensitivity gel and aftercare guidance provided", "Optional trays for future touch-ups"],
+        duration: "45 min",
+        title: "Activation & Cycles",
+        points: ["Gel may be activated with a light, depending on the system", "Applied in rounds of 15–20 minutes", "Old gel suctioned off and fresh gel applied between rounds"],
         photoId: "1664529845836-433c172142ca",
-        imageLabel: "Close-up of a patient's maintained bright smile",
+        imageLabel: "Whitening gel being activated on teeth",
+      },
+      {
+        phase: "05",
+        duration: "10 min",
+        title: "Rinse & Final Shade",
+        points: ["Gel rinsed off and gum barrier removed", "Desensitising gel or fluoride applied if needed", "New shade compared with your starting point"],
+        photoId: "1567516364473-233c4b6fcfbe",
+        imageLabel: "Patient's brightened smile revealed after treatment",
       },
     ],
     beforeAfter: {
@@ -1395,100 +1671,7 @@ export const treatments: Treatment[] = [
       { q: "Is in-office or at-home whitening better?", a: "In-office is faster with the strongest results; at-home is more gradual and gentler on sensitivity. Many patients do both — in-office first, then touch-ups at home." },
     ],
   },
-  {
-    slug: "gum-disease-treatment",
-    name: "Gum Disease Treatment",
-    priceLabel: "FROM $200",
-    shortDescription:
-      "Staged treatment for gum disease, from early gingivitis to more advanced periodontal care.",
-    cardPhotoId: "1664529845836-433c172142ca",
-    cardImageLabel: "Close-up of gum tissue during a dental exam",
-    heroPhotoId: "1681939282781-341ac4f61996",
-    heroImageLabel: "Dentist examining a patient's gums",
-    tagline: "Catching gum disease early protects both your smile and your health.",
-    overviewTitle: "Understanding the stages of gum disease",
-    overview:
-      "Gum (periodontal) disease ranges from mild gingivitis to advanced periodontitis that can loosen and lose teeth. Treatment depends on severity — from a deep cleaning to more advanced periodontal therapy — and the earlier it's caught, the more reversible it is.",
-    howItWorksTitle: "How treatment is determined",
-    howItWorks:
-      "After measuring gum pocket depth around every tooth, we determine the stage of disease present. Treatment typically starts with scaling and root planing; more advanced cases may need periodontal maintenance visits or a referral for surgical treatment.",
-    reasonsTitle: "Signs of gum disease",
-    reasons: [
-      {
-        title: "What to watch for",
-        points: [
-          "Red, swollen, or tender gums",
-          "Bleeding when brushing or flossing",
-          "Persistent bad breath",
-          "Loose teeth or receding gums",
-        ],
-      },
-    ],
-    journeyTitle: "What treatment looks like",
-    journey: [
-      {
-        phase: "01",
-        duration: "20 min",
-        title: "Periodontal Assessment",
-        points: ["Gum pockets measured around every tooth", "Disease stage determined"],
-        photoId: "1681939282781-341ac4f61996",
-        imageLabel: "Periodontal assessment of a patient's gums",
-      },
-      {
-        phase: "02",
-        duration: "45 min",
-        title: "Deep Cleaning",
-        points: ["Tartar and bacteria cleared below the gumline", "Root surfaces smoothed"],
-        photoId: "1681939278218-a755fb2bf2d3",
-        imageLabel: "Deep cleaning treatment for gum disease",
-      },
-      {
-        phase: "03",
-        duration: "Varies",
-        title: "Antibacterial Treatment",
-        points: ["Targeted treatment for active infection, if needed", "Follow-up scheduled to monitor healing"],
-        photoId: "1664529845836-433c172142ca",
-        imageLabel: "Antibacterial treatment for gum infection",
-      },
-      {
-        phase: "04",
-        duration: "Ongoing",
-        title: "Maintenance Plan",
-        points: ["A personalized recall schedule built for you", "Pocket depths tracked over time"],
-        photoId: "1631217868264-e5b90bb7e133",
-        imageLabel: "Dentist discussing a gum maintenance plan",
-      },
-    ],
-    beforeAfter: {
-      beforeLabel: "Red, swollen, bleeding gums",
-      afterLabel: "Calm, healthy gum tissue",
-      beforePhotoId: "1664529845836-433c172142ca",
-      beforeImageLabel: "Inflamed and diseased gum tissue before gum disease treatment",
-      afterPhotoId: "1681939282781-341ac4f61996",
-      afterImageLabel: "Healthy, pink gums after successful gum disease treatment",
-      localImage: "/treatments/images/GummingTreatment.png",
-      localImageAlt: "Before and after comparison of inflamed, tartar-lined gums treated to a firm, healthy pink finish",
-    },
-    careTitle: "Protecting your gums long-term",
-    care: [
-      {
-        title: "Daily habits",
-        points: ["More frequent cleanings (every 3–4 months) if recommended", "Consistent flossing — it's the single biggest factor", "Don't skip maintenance visits, even once symptoms improve"],
-      },
-    ],
-    whyChoose: [
-      { title: "Staged, not one-size-fits-all", body: "Treatment matches how advanced your gum disease actually is." },
-      { title: "Long-term monitoring", body: "We track pocket depths over time so you can see the treatment working." },
-    ],
-    duration: "Varies by stage — one visit to an ongoing maintenance plan",
-    pricingNote: "Periodontal treatment is commonly covered by insurance; we'll verify your benefits first.",
-    faqs: [
-      { q: "Can gum disease be reversed?", a: "Early-stage gingivitis is fully reversible with treatment and better home care. More advanced periodontitis can be managed and stabilized, though some effects aren't fully reversible." },
-      { q: "Is gum disease treatment painful?", a: "Local anesthesia is used for deeper treatment, so discomfort during the procedure is minimal. Some tenderness afterward is normal." },
-      { q: "How do I know what stage I'm at?", a: "Your periodontal assessment measures gum pocket depth at every tooth, which tells us precisely how advanced things are." },
-      { q: "Is gum disease linked to other health issues?", a: "Yes — research links periodontal disease to increased risk of heart disease and complications with diabetes, which is part of why we treat it seriously." },
-    ],
-  },
+
   {
     slug: "wisdom-tooth",
     name: "Wisdom Tooth Treatment",

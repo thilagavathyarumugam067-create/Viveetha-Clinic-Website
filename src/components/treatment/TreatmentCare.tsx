@@ -34,7 +34,7 @@ export function TreatmentCare({ treatment }: { treatment: Treatment }) {
 
         <motion.div variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce}>
           <p className="mb-3 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--primary))]">
-            Why Viveetha Clinic
+           Why Dr.Viveetha Multispeciality Dental Clinic
           </p>
           <h2 className="mb-6 text-[clamp(1.5rem,2.6vw,2.1rem)] font-extrabold tracking-[-0.02em] text-[hsl(var(--surface-dark))]">
             Why choose us for this treatment

@@ -10,6 +10,8 @@ import { TreatmentJourney } from "@/components/treatment/TreatmentJourney";
 import { TreatmentOptions } from "@/components/treatment/TreatmentOptions";
 import { TreatmentOverview } from "@/components/treatment/TreatmentOverview";
 import { getTreatmentBySlug } from "@/data/treatments";
+import { TreatmentComparison } from "@/components/treatment/TreatmentComparison";
+import { TreatmentTypes } from "@/components/treatment/TreatmentTypes";
 
 export function TreatmentDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -22,6 +24,8 @@ export function TreatmentDetail() {
       <TreatmentHero treatment={treatment} />
       <TreatmentOverview treatment={treatment} />
       <TreatmentOptions treatment={treatment} />
+      <TreatmentTypes treatment={treatment} />
+      <TreatmentComparison treatment={treatment} />
       <TreatmentJourney treatment={treatment} />
       {/* {treatment.slug !== "dental-checkup" && <BeforeAfter treatment={treatment} />} */}
       <TreatmentCare treatment={treatment} />
